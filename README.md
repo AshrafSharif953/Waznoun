@@ -115,7 +115,7 @@ The exe and the installer are built by CI on Windows Server for every version, a
 ### From source
 Not available. The source has been closed since 0.69.3: this repository holds the licence, the
 documentation, the verification kit and the release notes, not the code, so there is no `git clone` that
-gives you the app and no `streamlit run` to start it. The build runs on CircleCI on Windows Server from
+gives you the app and no `streamlit run` to start it. The build runs on GitLab CI on Windows Server from
 a private repository, and each release note says what that build did and did not run.
 
 ### Online (trial)
@@ -222,7 +222,7 @@ If Windows marked the file as blocked after the download, right-click it, choose
 If you would rather check before running: the source is closed, so you cannot rebuild the exe from this
 repository. What you can check is the arithmetic: the verification kit in `docs/verify/` carries small
 files with every expected number worked out by hand, and each release note gives the size and the
-SHA-256 of both files in it. The build itself runs on CircleCI on Windows Server, and the release notes
+SHA-256 of both files in it. The build itself runs on GitLab CI on Windows Server, and the release notes
 say which steps ran on that machine.
 
 What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. Signing needs a paid certificate, so the build stays unsigned and Windows will warn on first run: click **More info**, then **Run anyway**. Before running it, check the file against the SHA-256 in the release notes (`certutil -hashfile Waznoun-Setup-X.exe SHA256`). The source is closed since 0.69.3, so the honest way to check the arithmetic is the verification kit in `docs/verify/`, not reading the code.
