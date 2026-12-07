@@ -6,8 +6,8 @@
 
 ## الإجمالي
 
-- كامل: **172** من 204
-- جزئي: **32**
+- كامل: **180** من 204
+- جزئي: **24**
 - ناقص: **0**
 
 آخر تحديث: 7 ديسمبر 2026 على الإصدار 0.70.23. اتصلحت صفوف الأقسام 5 و12 و14 (كانت الجداول بتقول أرقام غير صفوفها؛ الصفوف هي الأصل والإجمالي 122/50/28 زي ما هو)، واتضافت ملاحظة عن الميزتين الجداد.
@@ -73,7 +73,7 @@
 |---|---|---|---|---|
 | 13 | Automatic Duplicate Detection | كامل | cleaning.detect_issues (duplicate_rows) | — |
 | 14 | Missing Values Detection | كامل | cleaning.detect_issues (missing) | — |
-| 15 | Smart Missing Data Suggestions | جزئي | cleaning: Issue + apply_cleaning (fill_cost_with_median) | فيه اقتراح وتطبيق بموافقة، بس مش لكل نوع عمود |
+| 15 | Smart Missing Data Suggestions | كامل | `waznoun/cleaning.py:apply_cleaning` (fill_missing_text كقاموس + fill_cost_with_median) + خيارات في صفحة التنظيف | الاقتراح والتطبيق بقى لكل نوع عمود: أي عمود نصي فيه فراغات بينختار ويتحط فيه قيمة، والتكلفة الناقصة بتتملا بوسيط نفس المنتج (وبوسيط الكل لو المنتج ملوش ولا تكلفة)، والسجل بيكتب كل خطوة بالعدد. |
 | 16 | Customer Name Standardization | كامل | waznoun/names.py: norm, groups, suspects, unify, apply_aliases, suggest | — |
 | 17 | Product Name Standardization | كامل | app.py:1057-1081 names.suggest/unify/apply_aliases على عمود المنتج | — |
 | 18 | Date Format Normalization | كامل | schema.parse_dates + date_order | — |
@@ -185,7 +185,7 @@
 | 99 | Forecast Accuracy Tracking | كامل | `waznoun/forecast_ledger.py: record + evaluate` — كل توقع بيتحفظ على الجهاز، ولما الفترة تتحقق بيتقارن بالفعلي ويظهر للمستخدم — `tests/test_forecast_ledger.py` | — |
 | 100 | Forecast vs Actual Comparison | كامل | نفس `forecast_ledger.evaluate` + قسم «التوقع مقابل الفعلي» في صفحة التحليل — `tests/test_forecast_ledger.py` | — |
 | 101 | What-If Scenario Analysis | كامل | bridge.scenario + app.py scenario_section | — |
-| 102 | Optimistic/Realistic/Conservative | جزئي | bridge.scenario (سلايدرز) | سيناريو واحد كل مرة، مفيش الثلاثة مع بعض |
+| 102 | Optimistic/Realistic/Conservative | كامل | `waznoun/bridge.py:three_scenarios` + `ASSUMPTIONS` + جدول في قسم السيناريو | تلات إعدادات جنب بعض (متحفظ/واقعي/متفائل) وكل عمود مكتوب جنبه افتراضاته بالسعر والكمية والتكلفة، والربح قبل وبعد والفرق. |
 
 ## 8. مساعد الذكاء الاصطناعي
 
@@ -214,9 +214,9 @@
 | 118 | Executive Summary Report | كامل | brief.build_brief | — |
 | 119 | Financial Performance Report | كامل | PDF: الإيراد/الربح/الهامش | — |
 | 120 | Sales Performance Report | كامل | PDF + صفحة sales | — |
-| 121 | Customer Analytics Report | جزئي | PDF فيه قسم عملاء | تقرير عملاء مستقل مش موجود |
+| 121 | Customer Analytics Report | كامل | `waznoun/brief.py:build_customers_report` + زرار في صفحة التقارير | تقرير عملاء مستقل: عدد العملاء والمتكررين ونسبتهم ومتوسط الإنفاق وحصة أكبر 10، وجدول بأكبر 15 عميل بالأوردرات والإيراد والمتوسط وآخر أوردر. عربي وإنجليزي، والجدول بيتقلب للاتجاه الصح في العربي. |
 | 122 | Product Profitability Report | كامل | PDF + products.product_table | — |
-| 123 | Data Quality Report | جزئي | reconcile + quality_report + ملف Excel منظف | تقرير جودة مستقل مش موجود |
+| 123 | Data Quality Report | كامل | `waznoun/brief.py:build_quality_report` + زرار في صفحة التقارير | تقرير جودة مستقل: درجة الصحة من 100، وبعدها كل مشكلة اتلقت بالعمود وعدد الصفوف ونسبتها وهل بتتصحح ولا تحتاج مراجعة. عربي وإنجليزي. |
 | 124 | Forecast Report | كامل | `waznoun/brief.py:build_forecast_report` | تقرير توقعات مستقل: الفترات والمدى وخطأ الاختبار الرجعي المقاس، وسطر الحدود اللي التوقع ما يعرفهوش، وزرار في صفحة التقارير. لو التاريخ قليل الصفحة بتقول كده بدل ما تخترع توقع. |
 | 125 | Comparison Report | كامل | compare page + CSV | — |
 | 126 | Scheduled Reports | كامل | waznoun/report_schedule.py: add/due/run_due/write، وقسم في صفحة التقارير (كل يوم أو كل أسبوع، الساعة، اللغة، PDF أو Excel، وملف بيتكتب لوحده) | — |
@@ -234,7 +234,7 @@
 | 133 | Interactive Charts | كامل | charts.py (Plotly) | — |
 | 134 | Drill-Down Analytics | جزئي | تفاصيل منتج (drill) + CSV بكل الصفوف | مفيش تنقل من مؤشر لأصله في كل الصفحات |
 | 135 | Cross-Filtering | كامل | waznoun/crossfilter.py: totals/apply/selection_values، وقسم في صفحة لوحات القيادة (دوس على عمود يضيّق الجدول، ودوس تاني يرجع للملف كله) | — |
-| 136 | Saved Views | جزئي | dashboards محفوظة لكل مستخدم | الفلاتر نفسها مش بتتحفظ كـview |
+| 136 | Saved Views | كامل | `waznoun/views.py` + صف الحفظ/التطبيق/المسح جوه الفلاتر | الفلاتر نفسها بتتحفظ باسم في ملف على الجهاز (views.json) وبتترجع بضغطة، والتواريخ بتتحفظ وترجع كتواريخ، ومفيش بيانات بتتنسخ في العرض. |
 | 137 | Comparison Widgets | كامل | charts.monthly_compare + kpi_deltas | — |
 | 138 | KPI Cards | كامل | app.py KPI cards | — |
 | 139 | Dark & Light Themes | كامل | theme.css(dark) + زر | — |
@@ -242,7 +242,7 @@
 | 141 | Multi-Language Interface | كامل | 5 لغات: ar/en/fr/es/tr | — |
 | 142 | Responsive Interface | جزئي | theme.py: 3 قواعد @media | مفيش اختبار على أحجام شاشات |
 | 143 | Guided Onboarding | كامل | waznoun/onboarding.py: خمس خطوات بحالة حقيقية من الجلسة، وكارت في الصفحة الرئيسية بيقول الخطوة الجاية | — |
-| 144 | Contextual Help | جزئي | captions وشرح تحت كل قسم | مفيش مساعدة سياقية قابلة للفتح |
+| 144 | Contextual Help | كامل | `waznoun/help.py` + `_help()` في app_main على 8 صفحات | مساعدة سياقية بتتفتح تحت عنوان كل صفحة (نظرة عامة، مبيعات، منتجات، عملاء، تنظيف، تقارير، إعدادات، نتايج) في الخمس لغات، وكل نص بيقول الصفحة بتعرض إيه واللي يستحق يتبص عليه الأول. |
 
 ## 11. إدارة المشاريع والملفات
 
@@ -255,7 +255,7 @@
 | 149 | Project Backup | كامل | backup.export_bytes | — |
 | 150 | Project Restore | كامل | backup.restore_bytes | — |
 | 151 | Project Export & Import | كامل | نفس ملف النسخة الاحتياطية | — |
-| 152 | Analysis History | جزئي | audit.events (سجل عمليات) | مفيش سجل تحليلات بنتائجها |
+| 152 | Analysis History | كامل | `waznoun/audit.py:analyses` + تسجيل في `ui/__init__.py:_report_made` + جدول في الإعدادات | كل تقرير بيتسجل بسطر فيه نوعه وعدد الصفوف والإيراد والأوردرات، وآخر عشرة بيظهروا في جدول في الإعدادات. بيتحفظ على الجهاز بس. |
 | 153 | Data Source Management | كامل | waznoun/sources.py: list/add/remove/refresh | — |
 | 154 | Project-Level Settings | جزئي | إعدادات المشروع محفوظة جوه المشروع | مفيش شاشة إعدادات لكل مشروع |
 
@@ -293,7 +293,7 @@
 | 177 | Supplier Performance Analysis | كامل | `waznoun/suppliers.py: table` — لكل مورد: عدد السطور، إيراد، تكلفة، ربح، هامش، نصيب، متوسط السطر، وآخر طلب، والاتجاه بين نص الفترة الأول والتاني. من غير عمود تكلفة الهامش بيطلع «—» مش 100% — `tests/test_suppliers.py` | — |
 | 178 | Regional Performance Analysis | كامل | customers.city_table + metrics.by_dimension | — |
 | 179 | Sales Pipeline Analysis | كامل | waznoun/pipeline.py: stage_column/classify/stages/analyse، وقسم في صفحة النظرة العامة (مفتوح/مكسب/خسارة + نسبة الكسب + قيمة المفتوح) | ترتيب المراحل هو ترتيب ظهورها في الملف، مفيش ترتيب مفترض من عندنا |
-| 180 | Decision Scenario Comparison | جزئي | bridge.scenario (سيناريو واحد) | مفيش مقارنة سيناريوهات جنب بعض |
+| 180 | Decision Scenario Comparison | كامل | `waznoun/bridge.py:three_scenarios` + جدول المقارنة في قسم السيناريو | مقارنة سيناريوهات جنب بعض في جدول واحد بدل سيناريو واحد كل مرة، وكل صف بيوري الربح دلوقتي وبعده والفرق. |
 
 ## 14. الاعتمادية والأداء
 
@@ -353,3 +353,15 @@
 تحديث 8 ديسمبر (بعد 204): تقرير التوقعات المستقل (124) اتبنى في `waznoun/brief.py:build_forecast_report` — جدول الفترات مع الحد الأدنى والأعلى، وخطأ الاختبار الرجعي، وسطر الحدود. الإجمالي بقى 171/33/0 من 204.
 
 تحديث 8 ديسمبر: فحص المكتبات وقت التشغيل (192) اتبنى في `waznoun/deps.py` مع قسم في صفحة الإعدادات. الإجمالي بقى 172/32/0 من 204.
+
+تحديث 8 ديسمبر: السيناريوهات التلاتة (102) ومقارنة السيناريوهات (180) اتبنوا في `waznoun/bridge.py:three_scenarios` مع جدول مقارنة في قسم السيناريو. الإجمالي بقى 174/30/0 من 204.
+
+تحديث 8 ديسمبر: اقتراحات وتطبيق التنظيف لكل نوع عمود (15) — تعبئة أي عمود نصي وتعبئة التكلفة بوسيط المنتج. الإجمالي بقى 175/29/0 من 204.
+
+تحديث 8 ديسمبر: العروض المحفوظة (136) اتبنت في `waznoun/views.py` مع صف في الفلاتر. الإجمالي بقى 176/28/0 من 204.
+
+تحديث 8 ديسمبر: سجل التحليلات (152) بقى بيسجل كل تقرير بأرقامه ويعرض آخر عشرة في الإعدادات. الإجمالي بقى 177/27/0 من 204.
+
+تحديث 8 ديسمبر: تقرير العملاء (121) وتقرير جودة البيانات (123) اتبنوا كتقارير مستقلة في `waznoun/brief.py`. الإجمالي بقى 179/25/0 من 204.
+
+تحديث 8 ديسمبر: المساعدة السياقية (144) اتبنت في `waznoun/help.py` وبتتفتح على 8 صفحات بخمس لغات. الإجمالي بقى 180/24/0 من 204.
