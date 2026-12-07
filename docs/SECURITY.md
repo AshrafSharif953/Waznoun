@@ -50,7 +50,7 @@ Windows). That file is **sealed**, not a bare pickle:
 
 ## What ships in the installer
 
-Checked by downloading the published 0.70.14 zip and listing it, not by assuming:
+Checked by downloading the published 0.70.15 zip and listing it, not by assuming (7,935 files, 362.8 MB unpacked):
 
 - The zip has one file at the top level, `Waznoun.exe` (35.0 MB), and everything else under
   `_internal/`. There is no `.py` and no `.pyc` of the analysis package (`waznoun/*`) anywhere in it:
