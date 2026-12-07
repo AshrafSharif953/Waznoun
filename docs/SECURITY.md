@@ -50,7 +50,7 @@ Windows). That file is **sealed**, not a bare pickle:
 
 ## What ships in the installer
 
-Checked by downloading the published 0.70.12 zip and listing it, not by assuming:
+Checked by downloading the published 0.70.13 zip and listing it, not by assuming:
 
 - The zip has one file at the top level, `Waznoun.exe` (34.8 MB), and everything else under
   `_internal/`. There is no `.py` and no `.pyc` of the analysis package (`waznoun/*`) anywhere in it:
@@ -68,7 +68,7 @@ Checked by downloading the published 0.70.12 zip and listing it, not by assuming
 
 Run in the build itself (`pip-audit` runs on every release, and the build fails if it finds anything):
 
-- **0.70.12: 55 packages audited, no advisory.** The build runs Python 3.11 (the zip carries
+- **0.70.13: 55 packages audited, no advisory.** The build runs Python 3.11 (the zip carries
   `python311.dll`) and installs Pillow 13.0.0, the release that closes the 42 advisories published
   against 12.3.0. Streamlit 1.68 allows it.
 - `requirements.txt` keeps a second pin for Python 3.10 (`pillow>=12.3.0,<13`), because the fixed
