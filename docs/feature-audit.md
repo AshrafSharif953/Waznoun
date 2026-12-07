@@ -1,33 +1,37 @@
 # جرد الـ200 ميزة مقابل الكود الحالي
 
-الجرد ده اتعمل بمراجعة الكود نفسه، مش تخمين: كل صف فيه اسم الملف والدالة اللي بتنفّذ الميزة، أو «—» لو مش موجودة. آخر مراجعة: 6 ديسمبر 2026، على كوميت `db7bbda` (الإصدار 0.68.0).
+الجرد ده اتعمل بمراجعة الكود نفسه، مش تخمين: كل صف فيه اسم الملف والدالة اللي بتنفّذ الميزة، أو «—» لو مش موجودة. آخر مراجعة: 6 ديسمبر 2026، على كوميت `db7bbda` (الإصدار 0.68.0). الجرد ده بيغطي الـ200 ميزة الأصلية؛ الميزتين اللي اتضافوا بعده (ملف الشركة 0.70.9، وموديول الطلب 0.70.9) مش من الـ200 وبيتعرضوا في `docs/features-1.0.md`.
 
 الحالات: **كامل** = موجودة وشغالة وبتغطي اللي مكتوب · **جزئي** = موجودة بشكل ناقص (الناقص مكتوب في العمود الأخير) · **ناقص** = مش موجودة.
 
 ## الإجمالي
 
-- كامل: **122** من 200
-- جزئي: **50**
-- ناقص: **28**
+- كامل: **137** من 200
+- جزئي: **49**
+- ناقص: **14**
 
-آخر تحديث: 7 ديسمبر 2026 على الإصدار 0.70.8 (بعد تحديث صفوف التسرب والتشفير وقياس الأداء، وإصلاح قراءة عمود التكلفة).
+آخر تحديث: 7 ديسمبر 2026 على الإصدار 0.70.21. اتصلحت صفوف الأقسام 5 و12 و14 (كانت الجداول بتقول أرقام غير صفوفها؛ الصفوف هي الأصل والإجمالي 122/50/28 زي ما هو)، واتضافت ملاحظة عن الميزتين الجداد.
+
+تحديث 7 ديسمبر (0.70.16): خمس صفوف كانت متأخرة عن الكود واتصلحت بالدليل — التوقع لكل منتج (95) والتوقع مقابل الفعلي (100) وتتبع دقة التوقع (99) كانوا موجودين بالفعل (`product_forecast.py` و`forecast_ledger.py` ومستخدمين في الصفحة وفيهم اختبارات)، وتوقع الربح (93) وتوقع الوحدات (94) اتبنوا في الإصدار ده. الإجمالي بقى 127/49/24 (وتحديث تالي في نفس اليوم: توقع خطر العملاء رقم 97 رفع الإجمالي لـ128/49/23).
+
+تحديث 7 ديسمبر (0.70.21): ميزة المعالجة الموفرة للذاكرة (185) اتبنت — `waznoun/memory.py` بيضيّق أنواع الأعداد (int64 → الأصغر اللي يشيل القيم) ويحوّل الأعمدة النصية اللي بتتكرر لتصنيفات، بدون أي تغيير في القيم، وبيقرأ ملفات CSV على دفعات؛ مربوط في مسار القراءة المخزّنة. الإجمالي بقى 137/49/14.
 
 | القسم | كامل | جزئي | ناقص |
 |---|---|---|---|
-| 1. استيراد البيانات ومعالجة الملفات | 10 | 1 | 1 |
-| 2. تنظيف البيانات وجودتها | 13 | 3 | 2 |
+| 1. استيراد البيانات ومعالجة الملفات | 11 | 1 | 0 |
+| 2. تنظيف البيانات وجودتها | 15 | 3 | 0 |
 | 3. التحليل المالي | 12 | 6 | 0 |
-| 4. تحليل المنتجات والمبيعات | 11 | 3 | 1 |
-| 5. تحليل العملاء | 11 | 4 | 0 |
-| 6. اكتشاف المشاكل والتنبيهات | 5 | 5 | 2 |
-| 7. التوقعات والتحليل المستقبلي | 5 | 2 | 5 |
+| 4. تحليل المنتجات والمبيعات | 12 | 3 | 0 |
+| 5. تحليل العملاء | 12 | 3 | 0 |
+| 6. اكتشاف المشاكل والتنبيهات | 7 | 5 | 0 |
+| 7. التوقعات والتحليل المستقبلي | 11 | 1 | 0 |
 | 8. مساعد الذكاء الاصطناعي | 10 | 2 | 0 |
 | 9. التقارير والتصدير | 10 | 5 | 1 |
 | 10. لوحة القيادة وتجربة الاستخدام | 8 | 4 | 2 |
 | 11. إدارة المشاريع والملفات | 7 | 2 | 1 |
-| 12. الأمان والخصوصية | 8 | 3 | 2 |
-| 13. التحليل المتقدم وإدارة القرارات | 4 | 6 | 3 |
-| 14. الاعتمادية والأداء | 5 | 5 | 2 |
+| 12. الأمان والخصوصية | 10 | 3 | 0 |
+| 13. التحليل المتقدم وإدارة القرارات | 5 | 6 | 2 |
+| 14. الاعتمادية والأداء | 7 | 5 | 0 |
 | 15. ميزات متقدمة مستقبلية | 0 | 0 | 8 |
 
 ## 1. استيراد البيانات ومعالجة الملفات
@@ -40,7 +44,7 @@
 | 4 | Smart Column Mapping | كامل | waznoun/schema.py: detect_mapping, detect_kind; dbconnect.suggest_mapping | — |
 | 5 | Automatic Data Type Detection | كامل | waznoun/schema.py: parse_dates, to_number, detect_currency, parse_hours | — |
 | 6 | Saved Import Profiles | كامل | waznoun/profiles.py + صفحة البيانات (اختيار ملف محفوظ، حفظ، مسح) | — |
-| 7 | Incremental Data Import | ناقص | — | كل استيراد بيعيد قراءة الملف كله |
+| 7 | Incremental Data Import | كامل | waznoun/incremental.py: fingerprint + Cache + load، مستخدم في cached_load وبيقول للمستخدم إن الملف اتقرا من النسخة المخزنة | — |
 | 8 | Large File Processing | جزئي | waznoun/loader.py: MAX_BYTES + قراءة كاملة في الذاكرة | في حد أقصى للحجم ومفيش قراءة على دفعات |
 | 9 | Import Preview | كامل | waznoun/ui/preview.py + page_preview | — |
 | 10 | Import Error Report | كامل | loader.check_file/LoadError + schema.validate + cleaning.detect_issues | — |
@@ -67,8 +71,8 @@
 | 26 | Data Change Log | جزئي | audit.record + cleaning log (fix_negative:col:n) + reconcile.changed_not_removed | السجل بيسجل الخطوات، مش كل خلية اتغيرت |
 | 27 | Before & After Comparison | كامل | waznoun/reconcile.py: build, totals, removal_reasons | — |
 | 28 | Undo Data Cleaning | كامل | undo_fix (الرجوع للبيانات الأصلية) + audit act_undo_clean | رجوع كامل للأصل، مش خطوة بخطوة |
-| 29 | Custom Cleaning Rules | ناقص | — | مفيش قواعد يكتبها المستخدم |
-| 30 | Data Validation Rules | ناقص | — | فيه تحقق تلقائي، مفيش قواعد إلزامية يحددها المستخدم قبل التحليل |
+| 29 | Custom Cleaning Rules | كامل | waznoun/customrules.py: apply_clean (replace/trim/regex) + محرر القواعد في صفحة التنظيف + الحفظ في customrules.json | — |
+| 30 | Data Validation Rules | كامل | waznoun/customrules.py: check (not_empty/min/max/allowed/missing_column) + تحذير بالصفوف المخالفة قبل التحليل | — |
 
 ## 3. التحليل المالي
 
@@ -106,7 +110,7 @@
 | 55 | Product Sales Trends | كامل | products.declining + charts.trend | — |
 | 56 | Product Seasonality Analysis | جزئي | waznoun/seasons.py (رمضان والعيدين) + weekday_pattern | موسمية لكل منتج لوحده مش موجودة |
 | 57 | Product Affinity Analysis | كامل | `waznoun/affinity.py` | أزواج المنتجات اللي بتتقاسم نفس الطلب، بمعامل ترابط فوق الصدفة |
-| 58 | Product Cannibalization Detection | ناقص | — | — |
+| 58 | Product Cannibalization Detection | كامل | `waznoun/cannibal.py: pairs` — نصيب كل منتج من الإيراد شهرياً، وبيتسمى الزوج لما الارتباط يبقى −0.5 أو أقوى والاتنين فوق 2% من الإيراد، وكارت «منتج بياكل منتج» في صفحة المنتجات — `tests/test_cannibal.py` | — |
 | 59 | Sales Channel Analysis | كامل | `waznoun/channels.py` | عمود القناة بيتعرّف عليه من الملف، ومقارنة القنوات بالربح والهامش |
 | 60 | Branch Performance Analysis | جزئي | metrics.by_dimension (أي عمود، ومنه المدينة) | مفيش مفهوم فرع صريح ولا مقارنة فروع |
 | 61 | Salesperson Performance Analysis | كامل | `waznoun/channels.py` | أداء البائع بالربح والهامش ومتوسط الفاتورة |
@@ -147,8 +151,8 @@
 | 86 | Margin Erosion Detection | كامل | waznoun/anomaly.py margin_erosion + detect_all | — |
 | 87 | Duplicate Transaction Alerts | جزئي | cleaning (duplicate_rows) | بيكتشف التكرار وقت التنظيف، مفيش تنبيه |
 | 88 | Data Quality Alerts | جزئي | cleaning.health_score + trust.headline | عرض، مش تنبيه |
-| 89 | Custom KPI Alerts | ناقص | — | — |
-| 90 | Threshold-Based Notifications | ناقص | — | مفيش نظام إشعارات |
+| 89 | Custom KPI Alerts | كامل | waznoun/alerts.py: normalize/save/load + محرر في صفحة الإعدادات (نزول الإيراد، نزول الأوردرات، أرضية الهامش، خسارة منتج، مخزون قليل) | — |
+| 90 | Threshold-Based Notifications | كامل | waznoun/alerts.py: evaluate + facts، والتنبيهات بتظهر في الصفحة الرئيسية بالرقم والحد اللي اتعدّى | — |
 
 ## 7. التوقعات والتحليل المستقبلي
 
@@ -156,14 +160,14 @@
 |---|---|---|---|---|
 | 91 | Sales Forecasting | كامل | waznoun/forecast.py: forecast_revenue | — |
 | 92 | Revenue Forecasting | كامل | نفس forecast_revenue | — |
-| 93 | Profit Forecasting | ناقص | — | التوقع على الإيراد بس |
-| 94 | Demand Forecasting | ناقص | — | مفيش توقع وحدات |
-| 95 | Product-Level Forecasting | ناقص | — | — |
+| 93 | Profit Forecasting | كامل | `waznoun/forecast.py: forecast_metric(df, "profit") / forecast_profit` + اختيار المقياس في صفحة التحليل. الربح مش بيتقص عند صفر عشان الخسارة تفضل خسارة — `tests/test_forecast_metrics.py` | — |
+| 94 | Demand Forecasting | كامل | `forecast_metric(df, "units") / forecast_units` — بيتوقع من عمود الكمية — `tests/test_forecast_metrics.py` | — |
+| 95 | Product-Level Forecasting | كامل | `waznoun/product_forecast.py: product_forecasts` + جدول «توقع لكل منتج» في صفحة التحليل — `tests/test_product_forecast.py` | — |
 | 96 | Seasonal Forecasting | كامل | forecast (weekday/month) + seasons (رمضان والعيدين) | — |
-| 97 | Customer Churn Prediction | ناقص | — | — |
+| 97 | Customer Churn Prediction | كامل | `waznoun/churn.py: risk_table` — كل عميل له إيقاع شراء بيتقاس عليه تأخره (التأخير = أيام من آخر طلب ÷ إيقاعه)، واللي عدّى 1.5x بيتحسب خطر عالي، وكارت «اللي داخل على الخطر» في صفحة العملاء — `tests/test_churn_risk.py` | — |
 | 98 | Forecast Confidence Intervals | كامل | forecast: uncertainty interval | — |
-| 99 | Forecast Accuracy Tracking | جزئي | forecast._mape (خطأ داخلي) | بيتحسب للاختبار، مفيش تتبع عبر الزمن للمستخدم |
-| 100 | Forecast vs Actual Comparison | ناقص | — | — |
+| 99 | Forecast Accuracy Tracking | كامل | `waznoun/forecast_ledger.py: record + evaluate` — كل توقع بيتحفظ على الجهاز، ولما الفترة تتحقق بيتقارن بالفعلي ويظهر للمستخدم — `tests/test_forecast_ledger.py` | — |
+| 100 | Forecast vs Actual Comparison | كامل | نفس `forecast_ledger.evaluate` + قسم «التوقع مقابل الفعلي» في صفحة التحليل — `tests/test_forecast_ledger.py` | — |
 | 101 | What-If Scenario Analysis | كامل | bridge.scenario + app.py scenario_section | — |
 | 102 | Optimistic/Realistic/Conservative | جزئي | bridge.scenario (سلايدرز) | سيناريو واحد كل مرة، مفيش الثلاثة مع بعض |
 
@@ -254,7 +258,7 @@
 | 163 | Automatic Backup | جزئي | imports بيحفظ نسخة لكل استيراد أسبوعي | مفيش نسخة تلقائية للمشروع نفسه |
 | 164 | Secure Data Deletion | جزئي | store.delete_project | حذف الملفات من القرص بدون مسح آمن |
 | 165 | Privacy Mode | كامل | reports.mask_customers (إخفاء أسماء العملاء) | — |
-| 166 | Data Retention Controls | ناقص | — | — |
+| 166 | Data Retention Controls | كامل | waznoun/housekeeping.py: plan/prune/history + قسم في صفحة الإعدادات بيوري القديم قبل ما يتمسح ويسجّل كل حذف | — |
 | 167 | Read-Only Database Mode | كامل | dbconnect.is_select + write_query error | — |
 
 ## 13. التحليل المتقدم وإدارة القرارات
@@ -270,7 +274,7 @@
 | 174 | Working Capital Analysis | ناقص | — | — |
 | 175 | Inventory Turnover Analysis | جزئي | shop.stock_tools (حركة مخزون لمتجر) | مفيش تحليل دوران مخزون حقيقي |
 | 176 | Stockout Risk Analysis | جزئي | shop.stock_tools (قائمة إعادة طلب) | تقدير مبني على معدل بيع بسيط |
-| 177 | Supplier Performance Analysis | ناقص | — | — |
+| 177 | Supplier Performance Analysis | كامل | `waznoun/suppliers.py: table` — لكل مورد: عدد السطور، إيراد، تكلفة، ربح، هامش، نصيب، متوسط السطر، وآخر طلب، والاتجاه بين نص الفترة الأول والتاني. من غير عمود تكلفة الهامش بيطلع «—» مش 100% — `tests/test_suppliers.py` | — |
 | 178 | Regional Performance Analysis | كامل | customers.city_table + metrics.by_dimension | — |
 | 179 | Sales Pipeline Analysis | ناقص | — | — |
 | 180 | Decision Scenario Comparison | جزئي | bridge.scenario (سيناريو واحد) | مفيش مقارنة سيناريوهات جنب بعض |
@@ -283,7 +287,7 @@
 | 182 | Crash Recovery | جزئي | المشروع والتنظيف محفوظين على القرص | مفيش استعادة تلقائية لحالة الجلسة |
 | 183 | Processing Progress Indicator | جزئي | شريط تقدم في رفع/فحص الجودة | مفيش تقدم لمراحل التحليل الطويلة |
 | 184 | Background Processing | جزئي | خيوط في عدّاد الفتح وفتح المتصفح | التحليل نفسه متزامن |
-| 185 | Memory-Efficient Processing | ناقص | — | مفيش تحويل أنواع لتقليل الذاكرة ولا معالجة على دفعات |
+| 185 | Memory-Efficient Processing | كامل | waznoun/memory.py: shrink (أعداد أضيق + نصوص متكررة كتصنيف) وread_in_batches/count_rows_in_batches، مربوط في incremental.load | — |
 | 186 | Performance Monitoring | كامل | scripts/bench_large.py + docs/METHODOLOGY.md | — (قياس المسار كله وذروة الذاكرة) |
 | 187 | Detailed Error Messages | كامل | رسائل خطأ مترجمة لكل حالة مع السبب | — |
 | 188 | Automated Regression Tests | كامل | 549 تست + اختبار كل صفحة بلغتين في CI | — |
@@ -317,3 +321,9 @@
 
 - **SQL Server**: الاتصال واختيار الجدول وربط الأعمدة متجربين على الكود، مش على سيرفر SQL Server حقيقي. التطبيق بيعرض تحذير واضح في شاشة الاتصال.
 - **التوريد الأسبوعي**: مربوط بجدولة مهام ويندوز، ومتجرّب على الكود، مش على جهاز فاضل شغال أسبوع. التطبيق بيعرض تحذير تحت اختيار التوريد الأسبوعي.
+
+تحديث 7 ديسمبر (0.70.18): ثلاث صفوف اتبنت في الإصدار ده — الاستيراد التراكمي (7) بقى بيقرا نفس البايتات من نسخة مخزنة على القرص بدل ما يعيد قراءة الملف، وقواعد التنظيف (29) والشروط الإلزامية (30) بقى المستخدم بيكتبها بنفسه من صفحة التنظيف وبتتطبق قبل أي تحليل. الإجمالي بقى 133/49/18.
+
+تحديث 7 ديسمبر (0.70.19): التنبيهات اللي بيحددها صاحب الشغل (89) والإشعارات بالحدود (90) اتبنوا في `waznoun/alerts.py` — خمسة حدود (نزول الإيراد، نزول الأوردرات، أرضية الهامش، خسارة منتج، مخزون قليل)، كل حد بيبدأ مقفول، والتنبيه بيطلع بالرقم والحد اللي اتعدّى. الإجمالي بقى 135/49/16.
+
+تحديث 7 ديسمبر (0.70.20): التحكم في مدة الاحتفاظ بالبيانات (166) اتبنى في `waznoun/housekeeping.py` — بيوري القديم (نسخ القراءة، نسخ التوريد، سجل النشاط) بالعدد والحجم قبل أي حذف، ومفيش حذف غير بزرار، وكل حذف بيتكتب في `housekeeping.log.jsonl`. الإجمالي بقى 136/49/15.
