@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.70.15` · `669 tests on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
+`Version 0.70.16` · `694 tests passing, 3 skipped, on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -47,6 +47,9 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
 - A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit. Use a login that can only read: the app sends SELECT statements only and refuses anything that would change data (including SQL Server's SELECT ... INTO), but a read-only user is the guarantee that does not depend on the app.
 - Optional columns are used where they exist and ignored where they are not: discount, channel, salesperson, branch, supplier, stock.
+- A Prepare page before the upload: the columns the app reads, which ones are required (a date column and a
+  money column, and that is the whole rule), a template workbook with example rows, and a check of the file you
+  picked that says what is missing before you start.
 - Saved import profiles: the mapping you set once for a monthly export is kept under a name, and the app offers it the next time the same file arrives.
 - Automatic column detection with a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a date could be read two ways the app says so and asks.
 - A data-quality check before anything else: row count, missing values per column, duplicates, date coverage, cost coverage.
@@ -79,6 +82,8 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - A revenue bridge that adds up: volume, price, new products, lost products, with a check that the parts equal the whole.
 - Period comparison over the same customers, the same products and the same weekdays, so an unequal number of Mondays cannot fake a trend.
 - Forecast for the next period with a range and the backtest error behind it, and a plain warning when the history is too short.
+  Revenue, profit or units: pick the series. A profit forecast is allowed to come out below zero, because a loss is a
+  real answer; units come from the quantity column.
 - Ramadan and the two Eids inside the forecast, worked out offline from the Hijri calendar. They are only
   used when the data holds at least two seasons and a backtest on the last one beats the plain trend; the
   page says which of the two happened and why. Hijri dates can be a day off the announced sighting.
@@ -201,7 +206,7 @@ A company that needs to read the code before deploying it, or a reviewer asked t
 
 ## Where the numbers in these notes come from
 
-Every release note says which steps ran on the Windows build machine: the test suite (669 tests, 3 of them skipped on Windows), the page smoke test in both languages, the 30-file verification kit, the dependency audit and the software bill of materials. The figures in this README are read from that log, not from a developer's laptop.
+Every release note says which steps ran on the Windows build machine: the test suite (697 tests, 3 of them skipped on Windows), the page smoke test in both languages, the 30-file verification kit, the dependency audit and the software bill of materials. The figures in this README are read from that log, not from a developer's laptop.
 
 ## The build is not code signed
 
