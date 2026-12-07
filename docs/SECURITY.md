@@ -90,3 +90,11 @@ Run with `pip-audit -r requirements.txt` against the shipped requirements:
 Open an issue at https://github.com/AshrafSharif953/Waznoun/issues with what you did and what
 happened. Please do not attach a real company file; a small made-up file that shows the problem is
 enough.
+
+## Dependencies that show up in a scanner
+
+Pillow 12.3.0 is what Streamlit pulls in, and it is the newest release there is: there is no newer
+version to move to. `pip-audit` on the built environment reports no known vulnerability, and the app
+never opens an image of its own, so no image file a user supplies ever reaches that library. A scanner
+that flags it is flagging the version number, not a path a shop's file can take. When a newer Pillow
+appears, the pin moves after the full test run and the page renders pass on it.

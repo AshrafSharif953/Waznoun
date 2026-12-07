@@ -26,11 +26,14 @@ Revenue, with the cancelled E4 left out:
 
 100 + 100 + 80 − 100 + 40 + 40 + 150 + 100 + 40 − 100 = **450**
 
-Profit, on the rows that carry a cost (E7 has none, so it is out of profit but stays in revenue):
+Profit, on the rows that carry a cost (E7 has none, so it is out of profit):
 
-70 + 40 + 55 − 40 + 15 + 15 + 40 + 15 − 160 = **50**
+40 + 40 + 30 − 40 + 15 + 15 + 40 + 15 − 40 = **115**
 
-Margin = 50 / 450 × 100 = **11.11%** (low on purpose: the missing cost on E7 and the two negatives)
+Margin = 115 / 300 × 100 = **38.33%**, where 300 is the revenue of the live rows that carry a cost
+(100 + 100 + 80 − 100 + 40 + 40 + 100 + 40 − 100). Since 0.70.2 the margin divides by that revenue,
+not by all revenue, so a missing cost lowers the count of rows it covers instead of quietly raising
+the margin. The page also prints what share of rows carries a cost.
 
 Orders = **9** distinct numbers (E6 appears twice but is one order; E4 is cancelled)
 
@@ -49,8 +52,9 @@ different.
 **A cancelled order.** E4 keeps its row, leaves revenue and profit, and counts once in the
 cancellation rate. Revenue without this rule would be 500.
 
-**A return, not a cancellation.** E5 says `returned`. Its quantity and revenue go negative and it
-counts against the month, which is the right way round: the money came back. The app reports returns
+**A return, not a cancellation.** E5 says `returned`. Its quantity and revenue go negative and its
+profit flips with them (−40, the same 40 it made when it was a sale), and it counts against the month,
+which is the right way round: the money came back. The app reports returns
 separately from cancellations, and flags the row in cleaning as "return written with a positive
 amount" because that is how the file wrote it.
 
@@ -60,15 +64,23 @@ row away would be worse than counting it. Cleaning flags it as one duplicate row
 fixed the revenue is 40 too high. **This is the one number in this file you should not trust before
 cleaning it.**
 
-**A missing cost.** E7 has no cost. Its revenue counts; its profit does not, and the margin is
-therefore worked out on the rows that do carry a cost, with the page saying what share of sales that
-is. A missing cost is never treated as zero cost, which would have invented 150 of profit.
+**A missing cost.** E7 has no cost. Its revenue counts; its profit does not, and it is left out of the
+margin's divisor too, with the page saying what share of rows carries a cost. A missing cost is never
+treated as zero cost, which would have invented 150 of profit.
 
 **A negative quantity that is not a return.** E10 has quantity −1 with status `done`. The app takes
-the number at face value: revenue −100, and because the cost was not reversed, profit −160. That is a
+the number at face value: revenue −100, cost −60 (the unit cost times −1), profit −40. That is a
 different treatment from the `returned` row above, and on purpose: a negative line with no status
 saying "return" is a correction the file made, not a return the customer made. If your system writes
-returns as negative rows with no status, mark them `returned` so the cost reverses too.
+returns as negative rows with no status, mark them `returned` so the row is reported as a return.
+
+## Which reading of the cost column
+
+The `cost` column is a cost **per unit**: sugar carries 25 at quantity 2 and 25 at quantity 1, and a
+line total would have to change with the quantity. The app decides that from the data and multiplies
+by the quantity, and both the PDF and the workbook say which reading they used. Read the other way,
+as a line total, profit would be 50 and margin 11.11%; those were the numbers in this file before
+0.70.5, and they were wrong for this data.
 
 ## What cleaning says about this file
 

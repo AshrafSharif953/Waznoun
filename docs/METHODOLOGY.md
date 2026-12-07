@@ -1,4 +1,4 @@
-> Note: this file describes the source at version 0.70.2. The latest published release is 0.70.0, which still divides margin by all live revenue and has no recurring-patterns view.
+> Note: this file describes the source at version 0.70.5, which is also the latest published release. Two later corrections are reflected below: margin divides by the revenue of the rows that carry a cost (0.70.2), and a cost column whose value stays the same across different quantities is read as a cost per unit (0.70.5), with the reading printed on page one of every report.
 
 # How each number is worked out
 
@@ -72,3 +72,11 @@ What keeps happening in the file, counted, not guessed. Exact definitions:
 - **Customer drift:** the latest 3 months of the file against the 3 months before. A customer is listed when they bought in the earlier window and their spend fell by at least 50%. Two guards added in 0.70.2: customers whose earlier spend is under a quarter of the median earlier spend are skipped (too small to mean anything), and the shop-wide change is the baseline: a customer is listed only if their recent/earlier ratio is at most half of the whole shop's ratio, so a shop-wide fall does not flag everyone. Tested on stationary, injected-drop and shop-wide-drop synthetic data (tests/test_drift_baseline.py); not yet tested on real shop files. Shown with both amounts, the drop in money, and the share of the total drop.
 - Each table is labelled **Fact**. The page then separates **Likely explanation** and **Forecast**, and lists what the file cannot see (supplier prices, discounts agreed outside the file, who decides, problems outside sales).
 - Not built: repeated cleaning exclusions and repeated return reasons. The data frame keeps no change log and no reason column, so the app does not claim them. It does not detect process problems.
+
+## Forecast against the naive answers
+
+`waznoun/naive.py` holds back the last three periods, forecasts them three ways on the same split, and
+reports the mean absolute error of each: the app's own model (trend plus seasonality), the last observed
+period repeated, and the mean of the three periods before the holdout. The app reports which one was
+closer. This exists so the forecast can be judged instead of trusted: on a flat file the naive answers
+win, and the page must say so.
