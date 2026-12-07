@@ -1,0 +1,242 @@
+[
+ {
+  "name": "01_clean",
+  "file": "01_clean.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "nothing wrong: the control"
+ },
+ {
+  "name": "02_missing_cost",
+  "file": "02_missing_cost.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "one row has no cost, so it counts in revenue but not in profit"
+ },
+ {
+  "name": "03_duplicate_line",
+  "file": "03_duplicate_line.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "the same line twice: revenue counts it twice, orders counts it once"
+ },
+ {
+  "name": "04_duplicate_order_two_products",
+  "file": "04_duplicate_order_two_products.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "one order, two products: two lines, one order"
+ },
+ {
+  "name": "05_partial_cancellation",
+  "file": "05_partial_cancellation.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "one line of an order cancelled, the rest of it kept"
+ },
+ {
+  "name": "06_return",
+  "file": "06_return.csv",
+  "rows": 3,
+  "cost_basis": "unit",
+  "cost_column": "cost",
+  "what": "a returned row: it goes negative against the month"
+ },
+ {
+  "name": "07_negative_price_refund",
+  "file": "07_negative_price_refund.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a refund typed as a negative price"
+ },
+ {
+  "name": "08_negative_quantity",
+  "file": "08_negative_quantity.csv",
+  "rows": 2,
+  "cost_basis": "unit",
+  "cost_column": "cost",
+  "what": "a negative quantity that is not marked returned"
+ },
+ {
+  "name": "09_zero_price",
+  "file": "09_zero_price.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a free sample: zero revenue, real cost"
+ },
+ {
+  "name": "10_zero_cost",
+  "file": "10_zero_cost.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a zero cost is a real cost of zero, not a missing one"
+ },
+ {
+  "name": "11_cost_above_revenue",
+  "file": "11_cost_above_revenue.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a loss-making line"
+ },
+ {
+  "name": "12_discount_money",
+  "file": "12_discount_money.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a discount column in money"
+ },
+ {
+  "name": "13_discount_percent",
+  "file": "13_discount_percent.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a discount column in percent"
+ },
+ {
+  "name": "14_tax",
+  "file": "14_tax.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a tax column"
+ },
+ {
+  "name": "15_two_currencies",
+  "file": "15_two_currencies.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "two currencies in one file"
+ },
+ {
+  "name": "16_branches",
+  "file": "16_branches.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "two branches in one file"
+ },
+ {
+  "name": "17_unknown_customer",
+  "file": "17_unknown_customer.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a sale with no customer name"
+ },
+ {
+  "name": "18_mixed_dates",
+  "file": "18_mixed_dates.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "three date formats in one column"
+ },
+ {
+  "name": "19_arabic_digits_date",
+  "file": "19_arabic_digits_date.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a date written in Arabic-Indic digits"
+ },
+ {
+  "name": "20_arabic_names",
+  "file": "20_arabic_names.csv",
+  "rows": 3,
+  "cost_basis": "unit",
+  "cost_column": "cost",
+  "what": "the same product spelled two ways in Arabic"
+ },
+ {
+  "name": "21_english_names",
+  "file": "21_english_names.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "Latin names in the same columns"
+ },
+ {
+  "name": "22_future_date",
+  "file": "22_future_date.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a row dated four years from now"
+ },
+ {
+  "name": "23_no_quantity",
+  "file": "23_no_quantity.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "no quantity column at all: one unit per row"
+ },
+ {
+  "name": "24_total_cost_header",
+  "file": "24_total_cost_header.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "total cost",
+  "what": "the header says the cost is the line total"
+ },
+ {
+  "name": "25_unit_cost_arabic_header",
+  "file": "25_unit_cost_arabic_header.csv",
+  "rows": 2,
+  "cost_basis": "unit",
+  "cost_column": "سعر الشراء",
+  "what": "the Arabic header for a buying price, which is per unit"
+ },
+ {
+  "name": "26_zero_quantity",
+  "file": "26_zero_quantity.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "a row with zero quantity and a cost still filled in"
+ },
+ {
+  "name": "27_all_cancelled",
+  "file": "27_all_cancelled.csv",
+  "rows": 2,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "every row cancelled: revenue is zero, not missing"
+ },
+ {
+  "name": "28_single_row",
+  "file": "28_single_row.csv",
+  "rows": 1,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "one row: the smallest file that still means something"
+ },
+ {
+  "name": "29_cost_repeats_across_quantities",
+  "file": "29_cost_repeats_across_quantities.csv",
+  "rows": 3,
+  "cost_basis": "unit",
+  "cost_column": "cost",
+  "what": "one cost value on three different quantities: that is a unit cost"
+ },
+ {
+  "name": "30_cost_all_quantity_one",
+  "file": "30_cost_all_quantity_one.csv",
+  "rows": 3,
+  "cost_basis": "total",
+  "cost_column": "cost",
+  "what": "every quantity is one, so the file cannot say: the plain reading is a line total"
+ }
+]

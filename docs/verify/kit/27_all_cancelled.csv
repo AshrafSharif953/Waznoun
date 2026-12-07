@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,cost,status
+AC1,2026-11-20,نور,شاي,1,50,30,cancelled
+AC2,2026-11-21,نور,قهوة,1,100,60,cancelled

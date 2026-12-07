@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,cost,status
+L1,2026-07-01,سلمى,عسل,1,120,200,done
+L2,2026-07-02,سلمى,شاي,1,50,30,done

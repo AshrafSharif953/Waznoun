@@ -1,4 +1,4 @@
-> Note: this file describes the source at version 0.70.6, which is also the latest published release. Two later corrections are reflected below: margin divides by the revenue of the rows that carry a cost (0.70.2), and a cost column whose value stays the same across different quantities is read as a cost per unit (0.70.5), with the reading printed on page one of every report.
+> Note: this file describes the source at version 0.70.7, which is also the latest published release. Two later corrections are reflected below: margin divides by the revenue of the rows that carry a cost (0.70.2), and a cost column whose value stays the same across different quantities is read as a cost per unit (0.70.5), with the reading printed on page one of every report.
 
 # How each number is worked out
 

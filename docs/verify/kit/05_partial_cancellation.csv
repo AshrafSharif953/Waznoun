@@ -1,0 +1,4 @@
+order_id,date,customer,product,quantity,price,cost,status
+P1,2026-04-01,سلمى,شاي,1,50,30,done
+P1,2026-04-01,سلمى,قهوة,1,100,60,cancelled
+P2,2026-04-02,محمود,سكر,2,40,25,done
