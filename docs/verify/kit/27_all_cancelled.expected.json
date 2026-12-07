@@ -1,0 +1,11 @@
+{
+ "revenue": 0,
+ "profit": 0,
+ "costed_revenue": 0,
+ "units": 0,
+ "orders": 0,
+ "customers": 0,
+ "aov": null,
+ "margin": null,
+ "cancel_rate": 100.0
+}

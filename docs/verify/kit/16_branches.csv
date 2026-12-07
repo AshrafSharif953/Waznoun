@@ -1,0 +1,4 @@
+order_id,date,customer,product,quantity,price,cost,status,branch
+B1,2026-08-05,سلمى,شاي,2,50,30,done,المنصورة
+B2,2026-08-06,محمود,قهوة,1,100,60,done,طنطا
+B3,2026-08-07,نور,سكر,1,40,25,done,المنصورة

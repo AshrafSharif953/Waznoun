@@ -1,0 +1,4 @@
+order_id,date,customer,product,quantity,price,cost,status
+RP1,2026-12-01,محمود,قهوة,1,100,60,done
+RP2,2026-12-02,محمود,قهوة,3,100,60,done
+RP3,2026-12-03,محمود,قهوة,2,100,60,done

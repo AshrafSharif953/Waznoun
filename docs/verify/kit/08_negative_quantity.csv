@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,cost,status
+N1,2026-06-01,سلمى,شاي,1,50,30,done
+N2,2026-06-02,سلمى,شاي,-1,50,30,done

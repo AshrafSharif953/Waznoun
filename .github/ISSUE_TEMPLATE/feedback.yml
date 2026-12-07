@@ -1,0 +1,49 @@
+name: Feedback or a problem
+description: A wrong number, a crash, a page that does not work, or something you want added.
+title: "[feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach a real company file. A small made-up file that shows the same problem is enough, and it is safer for you.
+  - type: input
+    id: version
+    attributes:
+      label: Waznoun version
+      description: The Settings page shows it, or it is in the installer file name.
+      placeholder: 0.70.12
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen
+      options:
+        - Windows installer or the app on Windows
+        - The online trial in the browser
+        - The report (PDF or Excel)
+        - The website or the documentation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got. If a number is wrong, say which number and what you think it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: The shape of the file (no real data)
+      description: Columns, roughly how many rows, and one or two made-up example rows are enough.
+      placeholder: "date, product, qty, price, cost - 300 rows. Dates are dd/mm/yyyy, one product written two ways."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before sending
+      options:
+        - label: This is not a real company's data.
+          required: true

@@ -1,0 +1,11 @@
+{
+ "revenue": 240.0,
+ "profit": 125.0,
+ "costed_revenue": 240.0,
+ "units": 4.0,
+ "orders": 3,
+ "customers": 3,
+ "aov": 80.0,
+ "margin": 52.0833,
+ "cancel_rate": 0.0
+}

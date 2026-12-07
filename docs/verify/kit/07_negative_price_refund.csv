@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,cost,status
+F1,2026-05-10,محمود,سكر,1,-80,60,done
+F2,2026-05-11,محمود,سكر,1,80,60,done

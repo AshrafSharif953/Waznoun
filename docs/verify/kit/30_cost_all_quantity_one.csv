@@ -1,0 +1,4 @@
+order_id,date,customer,product,quantity,price,cost,status
+AQ1,2026-12-05,نور,شاي,1,50,30,done
+AQ2,2026-12-06,نور,قهوة,1,100,60,done
+AQ3,2026-12-07,نور,سكر,1,40,25,done

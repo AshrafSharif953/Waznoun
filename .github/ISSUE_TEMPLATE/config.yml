@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security notes, and how to report a vulnerability
+    url: https://github.com/AshrafSharif953/Waznoun/blob/main/docs/SECURITY.md
+    about: Read this before reporting anything that could affect someone's data.
+  - name: How every number is calculated
+    url: https://github.com/AshrafSharif953/Waznoun/blob/main/docs/METHODOLOGY.md
+    about: The formula behind each figure in the app and in the report.
+  - name: Check a number yourself
+    url: https://github.com/AshrafSharif953/Waznoun/blob/main/docs/verify/README.md
+    about: The verification kit, with every expected number worked out by hand.

@@ -1,0 +1,4 @@
+order_id,date,customer,product,quantity,price,cost,status
+AR1,2026-10-01,سلمى,شاى,2,50,30,done
+AR2,2026-10-02,سلمى,شاي,1,50,30,done
+AR3,2026-10-03,سلمى,قهوه,1,100,60,done

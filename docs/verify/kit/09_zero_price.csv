@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,cost,status
+Z1,2026-06-05,نور,عينة,2,0,10,done
+Z2,2026-06-06,نور,شاي,1,50,30,done

@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,total cost,status
+TC1,2026-11-05,نور,شاي,2,50,60,done
+TC2,2026-11-06,نور,قهوة,1,100,60,done

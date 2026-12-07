@@ -1,0 +1,3 @@
+order_id,date,customer,product,quantity,price,cost,status
+ZQ1,2026-11-15,محمود,عسل,0,0,40,done
+ZQ2,2026-11-16,محمود,شاي,1,50,30,done
