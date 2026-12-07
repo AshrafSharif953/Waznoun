@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.70.28` · `859 tests passing, 3 skipped, on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
+`Version 0.70.30` · `873 tests passing, 3 skipped, on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -206,7 +206,7 @@ A company that needs to read the code before deploying it, or a reviewer asked t
 
 ## Where the numbers in these notes come from
 
-Every release note says which steps ran on the Windows build machine: the test suite (859 tests, 3 of them skipped on Windows), the page smoke test in both languages, the 30-file verification kit, the dependency audit and the software bill of materials. The figures in this README are read from that log, not from a developer's laptop.
+Every release note says which steps ran on the Windows build machine: the test suite (873 tests, 3 of them skipped on Windows), the page smoke test in both languages, the 30-file verification kit, the dependency audit and the software bill of materials. The figures in this README are read from that log, not from a developer's laptop.
 
 ## The build is not code signed
 

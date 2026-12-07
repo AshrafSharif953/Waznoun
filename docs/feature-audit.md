@@ -26,6 +26,8 @@
 
 تحديث 7 ديسمبر (0.70.28): آخر صفّين ناقصين اتبنوا — التعاون متعدد المستخدمين (193) في `waznoun/users.py` بأدوار وكلمات سر مشفّرة، ومساحة عمل الشركة (194) في `waznoun/workspace.py` بفولدر مشترك بين جهازين. الإجمالي بقى **151 كامل / 49 جزئي / 0 ناقص** من 200 — مفيش صف ناقص في الجرد خلاص.
 
+تحديث 7 ديسمبر (0.70.29): اتبنت شاشة مستقلة **«الأنماط المتكررة»** (صفحة `patterns` في التطبيق) على `waznoun/patterns.py`: كل نمط بيقول كام مرة اتكرر (شهور الخسارة من شهور البيع)، وتركيزه في منتج أو عميل واحد، وقد إيه كلف بالفلوس، وكل نمط بيتفتح على **الصفوف الأصلية** اللي طلّعته من الملف، والصفحة مكتوب فيها بخط واضح إن النمط **مؤشر مش دليل**، ومعاه لستة الحاجات اللي ملف البيع مش شايفها أصلًا (ليه الأسعار بتتغير، مين بياخد خصم، مشاكل برّه المبيعات). الشاشة دي ملهاش صف في الـ200 (الجرد اتبنى قبلها)، فالإجمالي زي ما هو 151/49/0.
+
 تحديث 7 ديسمبر (0.70.22): تقارير مجدولة (126) وقوالب مشروع (147) اتبنوا: `waznoun/report_schedule.py` بيكتب التقرير لوحده في اليوم والساعة المحددين (PDF أو Excel، عربي أو إنجليزي) وبيسجّل آخر مرة، و`waznoun/project_templates.py` فيه خمسة قوالب بأعمدة متوقعة وإعدادات جاهزة. الإجمالي بقى 139/49/12.
 
 تحديث 7 ديسمبر (0.70.21): ميزة المعالجة الموفرة للذاكرة (185) اتبنت — `waznoun/memory.py` بيضيّق أنواع الأعداد (int64 → الأصغر اللي يشيل القيم) ويحوّل الأعمدة النصية اللي بتتكرر لتصنيفات، بدون أي تغيير في القيم، وبيقرأ ملفات CSV على دفعات؛ مربوط في مسار القراءة المخزّنة. الإجمالي بقى 137/49/14.
@@ -99,7 +101,7 @@
 | 35 | Profit Margin Analysis | كامل | metrics.kpis: margin | — |
 | 36 | Gross Margin Analysis | كامل | نفس margin (profit/revenue) | — |
 | 37 | Average Order Value | كامل | metrics.kpis: aov | — |
-| 38 | Average Selling Price | جزئي | metrics.kpis: units موجودة | مفيش مؤشر ASP جاهز (إيراد/وحدات) |
+| 38 | Average Selling Price | كامل | metrics.kpis: units موجودة | — (asp = الإيراد ÷ الوحدات في metrics.kpis، وكارت «متوسط سعر الوحدة» في نظرة عامة) |
 | 39 | Discount Impact Analysis | كامل | waznoun/discounts.py + كارت الخصومات في صفحة المنتجات | الإيراد مش بيتخصم منه الخصم بالقصد؛ لو عمود الخصم نسبة، بيتحوّل لمبلغ على الإيراد قبل الخصم |
 | 40 | Return Impact Analysis | جزئي | cleaning: بيحدد المرتجعات الحقيقية (حالة إرجاع أو إيراد وكمية سالبين) | مفيش تحليل تأثير المرتجعات على الإيراد والربح |
 | 41 | Cost Analysis | جزئي | profit = revenue - cost من عمود التكلفة | مفيش تفصيل تكاليف ولا مصادرها |
@@ -145,7 +147,7 @@
 | 71 | Customer Purchase Frequency | كامل | customers.rfm (frequency) | — |
 | 72 | Customer Purchase Behavior | جزئي | customers.customer_table | ملف لكل عميل، مفيش تحليل سلوك (توقيت، سلة، تكرار) |
 | 73 | High-Value Customer Detection | كامل | customers.value_segments | — |
-| 74 | Inactive Customer Detection | جزئي | customers.rfm (Lost) | — |
+| 74 | Inactive Customer Detection | كامل | customers.rfm (Lost) | — (customers.rfm + قائمة «عملاء بطّلوا يشتروا» بأسمائهم وعدد أيام آخر شرية، مع خطوتين) |
 | 75 | Customer Revenue Contribution | كامل | customers.customer_table (share) | — |
 | 76 | Customer Profitability Analysis | كامل | customers.customer_table (profit لكل عميل) | — |
 | 77 | Customer Cohort Analysis | كامل | `waznoun/retention.py` | جدول دفعات شهر × شهر، والشهور اللي الملف ماوصلّهاش بتفضل فاضية |
@@ -163,7 +165,7 @@
 | 84 | Unusual Order Value Detection | كامل | anomaly.order_value_outliers | — |
 | 85 | Sales Pattern Change Detection | كامل | anomaly.segment_changes | — |
 | 86 | Margin Erosion Detection | كامل | waznoun/anomaly.py margin_erosion + detect_all | — |
-| 87 | Duplicate Transaction Alerts | جزئي | cleaning (duplicate_rows) | بيكتشف التكرار وقت التنظيف، مفيش تنبيه |
+| 87 | Duplicate Transaction Alerts | كامل | cleaning (duplicate_rows) | — (cleaning.duplicate_rows + تنبيه ظاهر فوق كل صفحة بعدد الصفوف المكررة وسببها وخطوتين للتخلص منها) |
 | 88 | Data Quality Alerts | جزئي | cleaning.health_score + trust.headline | عرض، مش تنبيه |
 | 89 | Custom KPI Alerts | كامل | waznoun/alerts.py: normalize/save/load + محرر في صفحة الإعدادات (نزول الإيراد، نزول الأوردرات، أرضية الهامش، خسارة منتج، مخزون قليل) | — |
 | 90 | Threshold-Based Notifications | كامل | waznoun/alerts.py: evaluate + facts، والتنبيهات بتظهر في الصفحة الرئيسية بالرقم والحد اللي اتعدّى | — |
