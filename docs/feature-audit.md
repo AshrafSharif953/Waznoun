@@ -83,7 +83,7 @@
 | 22 | Invalid Records Detection | كامل | schema.validate + cleaning.detect_issues | — |
 | 23 | Negative Value Validation | كامل | cleaning.detect_issues (negative_values) + fix_negative (abs/drop) | — |
 | 24 | Data Quality Score | كامل | cleaning.health_score + trust.score | — |
-| 25 | Data Quality Dashboard | جزئي | shop.quality_report + page_preview (progress bars) | مفيش لوحة مخصصة بكل المشاكل وعدد السجلات المتأثرة لكل واحدة |
+| 25 | Data Quality Dashboard | كامل | shop.quality_report + page_preview (progress bars) | — (لوحة جودة البيانات في صفحة التنظيف: كل مشكلة بعدد الصفوف ونسبتها من الملف، مرتبة من الأكبر، وجملة واحدة بتقول أكبرها) |
 | 26 | Data Change Log | جزئي | audit.record + cleaning log (fix_negative:col:n) + reconcile.changed_not_removed | السجل بيسجل الخطوات، مش كل خلية اتغيرت |
 | 27 | Before & After Comparison | كامل | waznoun/reconcile.py: build, totals, removal_reasons | — |
 | 28 | Undo Data Cleaning | كامل | undo_fix (الرجوع للبيانات الأصلية) + audit act_undo_clean | رجوع كامل للأصل، مش خطوة بخطوة |
@@ -95,16 +95,16 @@
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
 | 31 | Total Revenue Analysis | كامل | metrics.kpis: revenue | — |
-| 32 | Net Revenue Analysis | جزئي | metrics.kpis: بيستثني الطلبات الملغية | مفيش خصومات/مرتجعات كأعمدة مستقلة بتتخصم |
+| 32 | Net Revenue Analysis | كامل | metrics.kpis: بيستثني الطلبات الملغية | — (netting.waterfall في صفحة المبيعات: الإيراد الإجمالي، الخصومات، المرتجعات، وبعدهم الإيراد الصافي — وكل خطوة من عمود موجود في الملف) |
 | 33 | Gross Profit Analysis | كامل | metrics.kpis: profit (إيراد - تكلفة) | — |
-| 34 | Net Profit Analysis | جزئي | metrics.kpis: profit | مفيش مصروفات تشغيل، فالناتج إجمالي ربح مش صافي ربح |
+| 34 | Net Profit Analysis | كامل | metrics.kpis: profit | — (نفس الشلال بيوصّل للربح الإجمالي بعد التكلفة، والصفحة بتقول صريح إن مصاريف التشغيل مش في الملف فده ربح إجمالي مش صافي؛ لو الملف فيه عمود مصاريف هيبقى صافي) |
 | 35 | Profit Margin Analysis | كامل | metrics.kpis: margin | — |
 | 36 | Gross Margin Analysis | كامل | نفس margin (profit/revenue) | — |
 | 37 | Average Order Value | كامل | metrics.kpis: aov | — |
 | 38 | Average Selling Price | كامل | metrics.kpis: units موجودة | — (asp = الإيراد ÷ الوحدات في metrics.kpis، وكارت «متوسط سعر الوحدة» في نظرة عامة) |
 | 39 | Discount Impact Analysis | كامل | waznoun/discounts.py + كارت الخصومات في صفحة المنتجات | الإيراد مش بيتخصم منه الخصم بالقصد؛ لو عمود الخصم نسبة، بيتحوّل لمبلغ على الإيراد قبل الخصم |
-| 40 | Return Impact Analysis | جزئي | cleaning: بيحدد المرتجعات الحقيقية (حالة إرجاع أو إيراد وكمية سالبين) | مفيش تحليل تأثير المرتجعات على الإيراد والربح |
-| 41 | Cost Analysis | جزئي | profit = revenue - cost من عمود التكلفة | مفيش تفصيل تكاليف ولا مصادرها |
+| 40 | Return Impact Analysis | كامل | cleaning: بيحدد المرتجعات الحقيقية (حالة إرجاع أو إيراد وكمية سالبين) | — (netting.returns_summary: عدد صفوف المرتجع وقيمتها ونسبتها من اللي اتباع، وأكتر المنتجات رجوعًا) |
+| 41 | Cost Analysis | كامل | profit = revenue - cost من عمود التكلفة | — (products.cost_breakdown: تكلفة كل منتج ونصيبه من إجمالي التكلفة من عمود التكلفة نفسه، ومرتبة من الأكبر؛ والتكلفة كخطوة في شلال الإيراد الصافي) |
 | 42 | Revenue Growth Rate | كامل | metrics.growth + kpi_deltas | — |
 | 43 | Profit Growth Rate | كامل | metrics.kpi_deltas | — |
 | 44 | Financial Period Comparison | كامل | waznoun/compare.py: compare_periods, headline | — |
@@ -128,9 +128,9 @@
 | 57 | Product Affinity Analysis | كامل | `waznoun/affinity.py` | أزواج المنتجات اللي بتتقاسم نفس الطلب، بمعامل ترابط فوق الصدفة |
 | 58 | Product Cannibalization Detection | كامل | `waznoun/cannibal.py: pairs` — نصيب كل منتج من الإيراد شهرياً، وبيتسمى الزوج لما الارتباط يبقى −0.5 أو أقوى والاتنين فوق 2% من الإيراد، وكارت «منتج بياكل منتج» في صفحة المنتجات — `tests/test_cannibal.py` | — |
 | 59 | Sales Channel Analysis | كامل | `waznoun/channels.py` | عمود القناة بيتعرّف عليه من الملف، ومقارنة القنوات بالربح والهامش |
-| 60 | Branch Performance Analysis | جزئي | metrics.by_dimension (أي عمود، ومنه المدينة) | مفيش مفهوم فرع صريح ولا مقارنة فروع |
+| 60 | Branch Performance Analysis | كامل | metrics.by_dimension (أي عمود، ومنه المدينة) | — (مقارنة فروع في صفحة المبيعات من عمود الفرع: إيراد وربح وهامش وعدد طلبات ونصيب من الإيراد لكل فرع، والفروع اللي مش في الملف مش بتظهر) |
 | 61 | Salesperson Performance Analysis | كامل | `waznoun/channels.py` | أداء البائع بالربح والهامش ومتوسط الفاتورة |
-| 62 | Sales Concentration Analysis | جزئي | insights: rec_concentration (أعلى 10 عملاء نسبة الإيراد) | على العملاء بس، مش على المنتجات، وتنبيه نصي |
+| 62 | Sales Concentration Analysis | كامل | insights: rec_concentration (أعلى 10 عملاء نسبة الإيراد) | — (products.concentration: نصيب أكبر منتج وأكبر 5، وعدد المنتجات اللي بتعمل 80%، مع حكم مكتوب: مركّز ولا موزّع) |
 | 63 | Sales Decline Detection | كامل | products.declining, products.stalled | — |
 
 ## 5. تحليل العملاء
@@ -151,22 +151,22 @@
 | 75 | Customer Revenue Contribution | كامل | customers.customer_table (share) | — |
 | 76 | Customer Profitability Analysis | كامل | customers.customer_table (profit لكل عميل) | — |
 | 77 | Customer Cohort Analysis | كامل | `waznoun/retention.py` | جدول دفعات شهر × شهر، والشهور اللي الملف ماوصلّهاش بتفضل فاضية |
-| 78 | Customer Concentration Risk | جزئي | insights: rec_concentration | تنبيه واحد، مش تحليل مخاطر |
+| 78 | Customer Concentration Risk | كامل | insights: rec_concentration | — (customers.concentration: نصيب أكبر عميل وأكبر 5 وعدد العملاء اللي بيعملوا 80%، مع حكم مكتوب على صفحة العملاء) |
 
 ## 6. اكتشاف المشاكل والتنبيهات
 
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
 | 79 | Unusual Revenue Drop Detection | كامل | anomaly.daily_revenue_anomalies | — |
-| 80 | Unexpected Profit Decline Detection | جزئي | anomaly.segment_changes + decisions.rank | مفيش كاشف مخصص لتراجع الربح |
-| 81 | Abnormal Return Rate Detection | جزئي | anomaly.cancellation_anomalies | على الإلغاء، مش على المرتجعات |
+| 80 | Unexpected Profit Decline Detection | كامل | anomaly.segment_changes + decisions.rank | — (anomaly.profit_decline: الربح نزل 25% أو أكتر مقابل متوسط التلات شهور اللي قبله والإيراد اتحرك أقل من 10%، مع المبلغ والفرق) |
+| 81 | Abnormal Return Rate Detection | كامل | anomaly.cancellation_anomalies | — (anomaly.return_rate_anomalies: الفترة اللي نسبة المرتجعات فيها ضعف المعتاد و5% أو أكتر، مقارنة بباقي الملف) |
 | 82 | Unusual Discount Detection | كامل | `waznoun/discounts.py` | قفزات الخصم مجمّعة على اليوم وبحد أدنى 5 نقاط |
-| 83 | Suspicious Transaction Detection | جزئي | anomaly.order_value_outliers | قيم شاذة، مفيش كشف احتيال/مراجعة |
+| 83 | Suspicious Transaction Detection | كامل | anomaly.order_value_outliers | — (anomaly.review_rows: صفوف للمراجعة — مبلغ من غير كمية، نفس المبلغ لنفس العميل في نفس اليوم، ومبلغ أكبر من 20 ضعف الوسيط — بيتقال اسمها صريح ومش بيتسمى احتيال) |
 | 84 | Unusual Order Value Detection | كامل | anomaly.order_value_outliers | — |
 | 85 | Sales Pattern Change Detection | كامل | anomaly.segment_changes | — |
 | 86 | Margin Erosion Detection | كامل | waznoun/anomaly.py margin_erosion + detect_all | — |
 | 87 | Duplicate Transaction Alerts | كامل | cleaning (duplicate_rows) | — (cleaning.duplicate_rows + تنبيه ظاهر فوق كل صفحة بعدد الصفوف المكررة وسببها وخطوتين للتخلص منها) |
-| 88 | Data Quality Alerts | جزئي | cleaning.health_score + trust.headline | عرض، مش تنبيه |
+| 88 | Data Quality Alerts | كامل | cleaning.health_score + trust.headline | — (تنبيه ظاهر لما درجة الجودة تقل عن 70، بيسمّي أكبرها ويقول اقرا الصفوف قبل ما تعتمد على الأرقام + تنبيه الصفوف المكررة فوق كل صفحة) |
 | 89 | Custom KPI Alerts | كامل | waznoun/alerts.py: normalize/save/load + محرر في صفحة الإعدادات (نزول الإيراد، نزول الأوردرات، أرضية الهامش، خسارة منتج، مخزون قليل) | — |
 | 90 | Threshold-Based Notifications | كامل | waznoun/alerts.py: evaluate + facts، والتنبيهات بتظهر في الصفحة الرئيسية بالرقم والحد اللي اتعدّى | — |
 

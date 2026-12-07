@@ -136,24 +136,22 @@ The online build is for looking, not for real company data: the file goes to the
 
 ## How it performs on big files
 
-Measured on the development machine on 2026-12-06, one run per size, Arabic PDF, all columns kept:
+Measured on 2026-12-08 on a Linux machine with one Intel Xeon 6975P-C core and 1 GB of memory, one run per
+size, through the app's own loader, with an Arabic PDF and an Excel workbook built at the end:
 
-| rows | read the file | prepare the columns | the main numbers | data-quality scan | PDF | Excel | total |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 100,000 | 1.8 s | 3.3 s | 0.04 s | 0.3 s | 1.7 s | 1.7 s | **8.8 s** |
-| 400,000 (24 MB, the size of the upload limit) | 7.4 s | 5.5 s | 0.3 s | 1.3 s | 6.8 s | 6.7 s | **28 s** |
-| 1,000,000 | read by the database source | 10.9 s | 0.9 s | 3.5 s | 19.4 s | 19.4 s | **54 s** |
+| rows | file size | read the file | prepare the columns | the main numbers | data-quality scan | PDF | Excel | total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 100,000 | 5.3 MB | 1.5 s | 1.1 s | 0.01 s | 0.1 s | 1.2 s | 0.9 s | **4.8 s** |
+| 400,000 | 21.3 MB | 5.9 s | 3.5 s | 0.04 s | 0.3 s | 2.7 s | 2.7 s | **15.1 s** |
 
-An uploaded file is capped at 25 MB, which is around 400,000 rows of this shape; a bigger table is read
-through a database source, which is why the million-row line starts after the read. The memory a
-million rows takes is about 370 MB.
+The file shape used for both rows: date, product, category, customer, city, quantity, price, cost and revenue.
+An uploaded file is capped at 25 MB, which is around 400,000 rows of this shape. A million rows is read through a
+database source instead: an earlier run on a Windows desktop measured 54 seconds for a million rows and about
+370 MB of memory, with the same steps.
 
-Two things got faster while measuring: the status column (return / cancelled) used to be read row by
-row in Python, and on a million rows that alone took 29 seconds. It is now read in one pass over the
-column, 11 seconds at a million rows and 5.5 at 400,000, with the same results on the same data.
-
-These are this machine's numbers, not a promise for every laptop. A slow disk, a slower processor or
-the free online tier (about 512 MB of memory) will be slower or fail sooner.
+These are this machine's numbers, not a promise for every laptop. A slow disk, a slower processor or the free
+online tier (about 512 MB of memory) will be slower or fail sooner. The previous table here mixed an older
+measurement from a different machine and a different column set; it has been replaced by the rows above.
 
 ## Known limits
 
