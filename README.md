@@ -153,6 +153,8 @@ These are this machine's numbers, not a promise for every laptop. A slow disk, a
 online tier (about 512 MB of memory) will be slower or fail sooner. The previous table here mixed an older
 measurement from a different machine and a different column set; it has been replaced by the rows above.
 
+Every number on the screen, with the arithmetic behind it and the case where it comes out blank, is in one page: [docs/formulas.md](docs/formulas.md).
+
 ## Known limits
 
 - The Windows build was run on a real Windows desktop on 2026-12-05: the installer went on and the app opened and worked. Still untested: the code signing, the weekly import task through Task Scheduler, and a real SQL Server connection.
@@ -223,7 +225,7 @@ files with every expected number worked out by hand, and each release note gives
 SHA-256 of both files in it. The build itself runs on GitLab CI on Windows Server, and the release notes
 say which steps ran on that machine.
 
-What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. Signing needs a paid certificate, so the build stays unsigned and Windows will warn on first run: click **More info**, then **Run anyway**. Before running it, check the file against the SHA-256 in the release notes (`certutil -hashfile Waznoun-Setup-X.exe SHA256`). The source is closed since 0.69.3, so the honest way to check the arithmetic is the verification kit in `docs/verify/`, not reading the code.
+What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. Signing needs a paid certificate, so the build stays unsigned and Windows will warn on first run: click **More info**, then **Run anyway**. Before running it, check the file against the SHA-256 in the release notes (`certutil -hashfile Waznoun-Setup-X.exe SHA256`). The warning, the click path and the fingerprints of each published build are on one page: [docs/smartscreen.md](docs/smartscreen.md). The source is closed since 0.69.3, so the honest way to check the arithmetic is the verification kit in `docs/verify/`, not reading the code.
 
 ## The counters
 

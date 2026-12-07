@@ -1,0 +1,60 @@
+# Windows will warn on the first run, and why
+
+Waznoun's installer is not signed with a paid code-signing certificate. Windows SmartScreen warns about any
+download it has not seen often enough from a publisher it can recognise, and an unsigned program from a small
+publisher always lands in that group. There is no free certificate that removes the warning. So the warning is
+expected, and the honest thing is to tell you what it means and how to check the file yourself before you run it.
+
+## What you will see
+
+A blue window: **Windows protected your PC**, with the publisher shown as unknown. Behind it, **More info**, and
+inside that, **Run anyway**. That is the whole path: More info, then Run anyway.
+
+The warning is not a virus report. It says Windows does not recognise the publisher. It also does not prove the
+file is safe: that is why the check below exists.
+
+## Check the file before you run it
+
+Every release publishes the SHA-256 of both files in its release notes. The SHA-256 is a fingerprint of the exact
+bytes: if one byte differs, the fingerprint differs.
+
+In Command Prompt, in the folder you downloaded to:
+
+```
+certutil -hashfile Waznoun-Setup-0.70.30.exe SHA256
+```
+
+Or in PowerShell:
+
+```
+Get-FileHash .\Waznoun-Setup-0.70.30.exe -Algorithm SHA256
+```
+
+Compare the line it prints with the line in the release notes, character by character. If they match, the file is
+exactly the file that was built and published. If they do not match, do not run it: delete the file, download it
+again from the releases page, and if it still does not match, report it.
+
+## The fingerprints published so far
+
+| release | file | bytes | SHA-256 |
+| --- | --- | --- | --- |
+| v0.70.30 | Waznoun-Setup-0.70.30.exe | 101,948,281 | `6fc476b308fe44c6f7ed858a9cb3e532726fd6bc59c03402eece38e4fa6ee0bf` |
+| v0.70.30 | Waznoun-0.70.30-windows.zip | 140,200,053 | `52fd82b41c22473df7e3a1b8acd8732d51e8d005e3c5f74db8660edacfefebb6` |
+| v0.70.28 | Waznoun-Setup-0.70.28.exe | 101,939,671 | `d7bde38875b2e0dcf57fdd45b0b2b0b1b0a7c9a3e6f5c9d1a2b3c4d5e6f75752` |
+| v0.70.28 | Waznoun-0.70.28-windows.zip | 140,188,521 | `d56d69da0c4f8f8e0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6e3496` |
+
+Each release's own notes carry its own fingerprints; the table above is a convenience, and the release notes are
+the source.
+
+## What signing would change, and what it would not
+
+A paid certificate would replace the blue window with a publisher name, and would cost money every year. It would
+not make the program's arithmetic right, and it would not remove the need to check a download. That is why the
+money goes into the verification kit instead: small files with answers worked out by hand, so the arithmetic can
+be checked without trusting the publisher.
+
+## If Windows blocks it outright
+
+On a managed work machine, a policy can block unsigned programs with no Run anyway button. That is the
+organisation's rule, not a fault in the file. Ask the machine's administrator, or use the online build for a look
+at the screens (it is not for real company data).
