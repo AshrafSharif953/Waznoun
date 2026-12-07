@@ -50,14 +50,18 @@ Windows). That file is **sealed**, not a bare pickle:
 
 ## What ships in the installer
 
-Checked by downloading the published 0.70.13 zip and listing it, not by assuming:
+Checked by downloading the published 0.70.14 zip and listing it, not by assuming:
 
-- The zip has one file at the top level, `Waznoun.exe` (34.8 MB), and everything else under
+- The zip has one file at the top level, `Waznoun.exe` (35.0 MB), and everything else under
   `_internal/`. There is no `.py` and no `.pyc` of the analysis package (`waznoun/*`) anywhere in it:
   that code is compiled into the executable's archive.
-- `_internal/app.py`, the page code, **is** in the folder as a readable 166 KB file, because
-  Streamlit runs it as a script. That is a real limit of the packaging, and it is stated here rather
-  than implied otherwise.
+- `_internal/app.py` is **1,034 bytes**, because Streamlit runs a script file and one has to exist. It
+  is the entry point and nothing else: it tells the package where it is and runs it. The page code lives
+  in `waznoun/ui/app_main.py`, inside the package, and is compiled into the executable with the rest.
+  The build enforces this: `scripts/check_bundle.py` fails the release if the shipped `app.py` grows past
+  4 KB or imports Streamlit itself, and it checks that every module of the package is inside the exe.
+- This is packaging, not protection. The page code is compiled, not encrypted, and bytecode can be
+  decompiled by anyone who decides to.
 - 4,801 `.py` files under `_internal/` belong to third-party packages (plotly, pandas, numpy,
   streamlit, sqlalchemy and so on), which ship their own sources as they always do.
 - No obfuscation is applied. Bytecode can be decompiled by anyone who decides to; this packaging
