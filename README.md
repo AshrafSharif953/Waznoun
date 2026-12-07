@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.70.5` · `592 tests` · `Python 3.10+` · `Licence: Waznoun Free Edition (free to use, closed source)`
+`Version 0.70.6` · `596 tests` · `Python 3.10+` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -107,22 +107,11 @@ Download from [Releases](https://github.com/AshrafSharif953/Waznoun/releases/lat
 
 The exe and the installer are built by CI on Windows Server for every version, and CI checks that every module of the app is inside the exe before the release is published. The build was run on a real Windows desktop on 2026-12-05: the installer went on, the app opened and worked. A newer build is published before anyone has opened it, so each release note says what has and has not been tried. They are not code-signed, so Windows SmartScreen will warn on first run.
 
-### Windows from source
-```bat
-git clone https://github.com/AshrafSharif953/Waznoun.git
-cd Waznoun
-setup.bat      :: once: creates .venv and installs requirements
-run.bat        :: starts the app
-```
-
-### Any OS from source
-```bash
-git clone https://github.com/AshrafSharif953/Waznoun.git
-cd Waznoun
-python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+### From source
+Not available. The source has been closed since 0.69.3: this repository holds the licence, the
+documentation, the verification kit and the release notes, not the code, so there is no `git clone` that
+gives you the app and no `streamlit run` to start it. The build runs on CircleCI on Windows Server from
+a private repository, and each release note says what that build did and did not run.
 
 ### Online (trial)
 - Streamlit Community Cloud: https://rasdix.streamlit.app/
@@ -204,7 +193,7 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 592 tests
+python -m pytest -q                      # 596 tests on Linux; the Windows build reports 593 passed, 3 skipped
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -221,7 +210,11 @@ To run it anyway:
 
 If Windows marked the file as blocked after the download, right-click it, choose **Properties**, tick **Unblock** at the bottom, then run it.
 
-If you would rather check before running: the whole source is in this repository, and the exe is built from it by GitHub Actions (`.github/workflows/build-windows.yml`), so the file you downloaded can be rebuilt from the same commit.
+If you would rather check before running: the source is closed, so you cannot rebuild the exe from this
+repository. What you can check is the arithmetic: the verification kit in `docs/verify/` carries small
+files with every expected number worked out by hand, and each release note gives the size and the
+SHA-256 of both files in it. The build itself runs on CircleCI on Windows Server, and the release notes
+say which steps ran on that machine.
 
 What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. Signing needs a paid certificate, so the build stays unsigned and Windows will warn on first run: click **More info**, then **Run anyway**. Before running it, check the file against the SHA-256 in the release notes (`certutil -hashfile Waznoun-Setup-X.exe SHA256`). The source is closed since 0.69.3, so the honest way to check the arithmetic is the verification kit in `docs/verify/`, not reading the code.
 

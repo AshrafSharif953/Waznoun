@@ -25,15 +25,16 @@ Revenue, leaving out the cancelled row A6 (2 x 50 = 100):
 
 100 + 100 + 50 + 300 + 80 + 100 + 160 = **890**
 
-Cost, summed over the same rows: 30 + 60 + 30 + 60 + 25 + 60 + 25 = **290**
+Cost, summed over the same rows, with the cost column read per unit and multiplied by the quantity:
+2x30 + 1x60 + 1x30 + 3x60 + 2x25 + 1x60 + 4x25 = 60 + 60 + 30 + 180 + 50 + 60 + 100 = **540**
 
-Profit = 890 - 290 = **600**. Margin = 600 / 890 x 100 = **67.42%**
+Profit = 890 - 540 = **350**. Margin = 350 / 890 x 100 = **39.33%**
 
 Orders = **7** (A6 is cancelled). Average order = 890 / 7 = **127.14**
 
 Customers = **3**. Cancellation rate = 1 cancelled of 8 rows = **12.5%**
 
-Break-even at a fixed cost of 100: 100 / 0.6742 = **148.33**. Earned 890, so the gap is **741.67**.
+Break-even at a fixed cost of 100: 100 / 0.3933 = **254.29**. Earned 890, so the gap is **635.71**.
 
 Customer value, twelve months:
 
@@ -48,30 +49,17 @@ Retention: the January cohort is سلمى and محمود (2 customers); only م�
 month 1 = **0.5**. The February cohort is نور (1 customer); نور bought again in March, so month 1 =
 **1.0**. Average of the two cohort rates = **0.75** (unweighted). Pooled over all 3 customers, 2 of 3 bought again = **0.667**. Month 3 is blank: April is not in the file.
 
-## One thing to watch: a `cost` column
+## Which reading of the `cost` column
 
-The file's cost column is read as **the cost of that row**, not the cost of one unit. That is why the
-profit above is 600 and not 350. Be aware: in this very file the cost looks per-unit (30 on both quantity 2 and quantity 1, 60 on both quantity 1 and 3), and under that reading profit would be 350 and margin 39.3%. The numbers above are for the plain reading, which the app takes when eight rows are too few to tell. When the header says "unit cost", "cost per item" or "سعر الشراء",
-or when the data itself shows a cost that does not grow with quantity across enough rows, the app
-switches to per-unit and multiplies by the quantity. With eight rows it cannot tell, so it takes the
-plain reading and shows it.
+The file's cost column is read as **the cost of one unit**, and multiplied by the quantity of each row.
+That is why the profit above is 350 and not 600. The data says so itself: the same product carries 30 on
+quantity 2 and 30 on quantity 1, and 60 on quantity 1 and on quantity 3, and a line total would have to
+change with the quantity. The app decides this from the data, and both the PDF and the Excel report print
+which reading they used on their first page, so a margin never arrives without saying where it came from.
 
-If your file carries a per-unit cost under a plain `cost` header, rename the column to `unit cost`
-before importing, and the totals will match your own arithmetic.
+Read the other way, as a line total, profit would be 600 and margin 67.42%, and break-even at the same
+fixed cost would be 148.33. Those were the numbers in this file before 0.70.5, and they were wrong for
+this data.
 
-## Reporting a difference
-
-Open an issue with the row you think is wrong, the number you expected, and how you worked it out.
-Please use this made-up file or your own anonymised one, never a real company file.
-
-## The same numbers in the PDF and the workbook
-
-The screen, the PDF and the Excel file all read the same figure once, so they cannot drift apart
-without a test failing. `tests/test_report_matches_dashboard.py` builds both files from the app's own
-sample file, reads the numbers back out of the finished PDF and the finished workbook, and compares
-them with the figures the dashboard shows: revenue, profit, orders, average order, margin, customers,
-cancellation rate, and the monthly sheet's total against the yearly total. It also checks that the
-Arabic workbook opens right-to-left and the English one does not.
-
-That test runs on every build, before the installer is made. If you ever see a report that disagrees
-with the screen, the build that produced it should not have passed.
+If your own file puts a per-line total under a plain `cost` header, rename that column to `total cost`
+(or `cogs`) before importing, and the totals will match your own arithmetic.
