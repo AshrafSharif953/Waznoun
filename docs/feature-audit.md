@@ -35,7 +35,7 @@
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
 | 1 | Multi-Format Import | كامل | waznoun/loader.py: ALLOWED (csv, xlsx, xlsm, tsv, txt, json, xml, parquet) + load_bytes | — |
-| 2 | Direct Database Connection | كامل | waznoun/dbconnect.py: url_from, list_tables, preview (SQLAlchemy: SQL Server, MySQL/MariaDB, PostgreSQL, SQLite) | — |
+| 2 | Direct Database Connection | كامل (SQL Server تجريبي) | waznoun/dbconnect.py: url_from, list_tables, preview (SQLAlchemy: SQL Server, MySQL/MariaDB, PostgreSQL, SQLite). PostgreSQL وMySQL وSQLite متجربين على قاعدة حقيقية؛ SQL Server مبني ومتجرّب على الكود بس، والتطبيق بيقول ده للمستخدم | — |
 | 3 | Multi-File Import | كامل | app.py:890 accept_multiple_files=True ثم دمج الملفات في إطار واحد | — |
 | 4 | Smart Column Mapping | كامل | waznoun/schema.py: detect_mapping, detect_kind; dbconnect.suggest_mapping | — |
 | 5 | Automatic Data Type Detection | كامل | waznoun/schema.py: parse_dates, to_number, detect_currency, parse_hours | — |
@@ -312,3 +312,8 @@
 - «كامل» هنا معناها إن الميزة موجودة في الكود ومستخدمة في صفحة أو مغطاة بتست؛ مش معناها إن حد جربها على بيانات شركة حقيقية.
 - الميزات 193-200 (تعاون متعدد المستخدمين، API، CRM/ERP، Webhook، Plugins) مش موجودة خالص، ودي شغل بنية تحتية كبير مش تحسين.
 - في حاجات «جزئي» ناقصها بيانات مش كود: تحليل القنوات والمندوبين والموردين والمخزون محتاج أعمدة في الملف مش موجودة في الـschema الحالي.
+
+## ميزتين متعلم عليهم "تجريبي" في التطبيق
+
+- **SQL Server**: الاتصال واختيار الجدول وربط الأعمدة متجربين على الكود، مش على سيرفر SQL Server حقيقي. التطبيق بيعرض تحذير واضح في شاشة الاتصال.
+- **التوريد الأسبوعي**: مربوط بجدولة مهام ويندوز، ومتجرّب على الكود، مش على جهاز فاضل شغال أسبوع. التطبيق بيعرض تحذير تحت اختيار التوريد الأسبوعي.
