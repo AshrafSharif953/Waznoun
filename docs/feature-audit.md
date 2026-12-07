@@ -6,8 +6,8 @@
 
 ## الإجمالي
 
-- كامل: **200** من 204
-- جزئي: **4**
+- كامل: **201** من 204
+- جزئي: **3**
 - ناقص: **0**
 
 آخر تحديث: 7 ديسمبر 2026 على الإصدار 0.70.23. اتصلحت صفوف الأقسام 5 و12 و14 (كانت الجداول بتقول أرقام غير صفوفها؛ الصفوف هي الأصل والإجمالي 122/50/28 زي ما هو)، واتضافت ملاحظة عن الميزتين الجداد.
@@ -84,7 +84,7 @@
 | 23 | Negative Value Validation | كامل | cleaning.detect_issues (negative_values) + fix_negative (abs/drop) | — |
 | 24 | Data Quality Score | كامل | cleaning.health_score + trust.score | — |
 | 25 | Data Quality Dashboard | كامل | shop.quality_report + page_preview (progress bars) | — (لوحة جودة البيانات في صفحة التنظيف: كل مشكلة بعدد الصفوف ونسبتها من الملف، مرتبة من الأكبر، وجملة واحدة بتقول أكبرها) |
-| 26 | Data Change Log | جزئي | audit.record + cleaning log (fix_negative:col:n) + reconcile.changed_not_removed | السجل بيسجل الخطوات، مش كل خلية اتغيرت |
+| 26 | Data Change Log | كامل | waznoun/celllog.py + cleaning page | سجل لكل خلية اتغيرت مش للخطوة بس: الصف والعمود والقيمة قبل وبعد، وعدد الخلايا لكل عمود، واللي فوق الحد بيتقال إن الباقي في السجل، وكل خلية بتتحفظ في ~/.waznoun/celllog مع اسم الخطوة. |
 | 27 | Before & After Comparison | كامل | waznoun/reconcile.py: build, totals, removal_reasons | — |
 | 28 | Undo Data Cleaning | كامل | undo_fix (الرجوع للبيانات الأصلية) + audit act_undo_clean | رجوع كامل للأصل، مش خطوة بخطوة |
 | 29 | Custom Cleaning Rules | كامل | waznoun/customrules.py: apply_clean (replace/trim/regex) + محرر القواعد في صفحة التنظيف + الحفظ في customrules.json | — |
@@ -389,3 +389,5 @@
 تحديث 8 ديسمبر: الملفات الكبيرة (8) بقت بتتقري على دفعات في `waznoun/loader.py` — حد 200 ميجا بدل 25، و100 ألف صف في المرة، ونفس النتيجة زي القراية مرة واحدة. الإجمالي بقى 199/5/0 من 204.
 
 تحديث 8 ديسمبر: إعدادات كل مشروع (154) في `waznoun/project_settings.py` وشاشة الإعدادات — ست إعدادات بقيمتها الحالية والافتراضية وزرار رجوع لكل واحدة وللكل، ورقم بره مداه بيترفض. الإجمالي بقى 200/4/0 من 204.
+
+تحديث 8 ديسمبر: سجل تغييرات لكل خلية (26) في `waznoun/celllog.py` — الصف والعمود والقيمة قبل وبعد لكل خلية اتغيرت في التنضيف، وعددها لكل عمود، وبتتحفظ في ملف السجل مع اسم الخطوة. الإجمالي بقى 201/3/0 من 204.
