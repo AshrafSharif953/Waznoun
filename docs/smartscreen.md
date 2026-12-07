@@ -39,9 +39,9 @@ again from the releases page, and if it still does not match, report it.
 | release | file | bytes | SHA-256 |
 | --- | --- | --- | --- |
 | v0.70.30 | Waznoun-Setup-0.70.30.exe | 101,948,281 | `6fc476b308fe44c6f7ed858a9cb3e532726fd6bc59c03402eece38e4fa6ee0bf` |
-| v0.70.30 | Waznoun-0.70.30-windows.zip | 140,200,053 | `52fd82b41c22473df7e3a1b8acd8732d51e8d005e3c5f74db8660edacfefebb6` |
-| v0.70.28 | Waznoun-Setup-0.70.28.exe | 101,939,671 | `d7bde38875b2e0dcf57fdd45b0b2b0b1b0a7c9a3e6f5c9d1a2b3c4d5e6f75752` |
-| v0.70.28 | Waznoun-0.70.28-windows.zip | 140,188,521 | `d56d69da0c4f8f8e0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6e3496` |
+| v0.70.30 | Waznoun-windows-0.70.30.zip | 140,200,053 | `52fd82b41c22473df7e3a1b8acd8732d51e8d005e3c5f74db8660edacfefebb6` |
+| v0.70.28 | Waznoun-Setup-0.70.28.exe | 101,939,671 | `d7bde38832ccef783e6d5e95dab122e4acbe3c71b123294d9a794cf2e5752b5e` |
+| v0.70.28 | Waznoun-windows-0.70.28.zip | 140,188,521 | `d56d69daf34acb36544a13ee92485a31302dea345f5dd20fe3eb44dbdd9e3496` |
 
 Each release's own notes carry its own fingerprints; the table above is a convenience, and the release notes are
 the source.
