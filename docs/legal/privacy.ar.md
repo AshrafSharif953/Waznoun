@@ -49,4 +49,4 @@
 
 ## 9. كلام معانا
 
-أي سؤال عن الخصوصية: افتح Issue في المستودع على GitHub: https://github.com/AshrafSharif953/Waznoun
+أي سؤال عن الخصوصية: اكتب إلى asherf6236@gmail.com.

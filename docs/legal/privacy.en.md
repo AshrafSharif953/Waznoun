@@ -49,4 +49,4 @@ If this policy changes, the change is written in this same file in the repositor
 
 ## 9. Contact
 
-Any privacy question: open an issue in the repository on GitHub: https://github.com/AshrafSharif953/Waznoun
+Any privacy question: write to asherf6236@gmail.com.

@@ -43,4 +43,4 @@ If these terms change, the change is written in this same file in the repository
 
 ## 8. Contact
 
-Questions or objections: open an issue in the repository on GitHub. There is no official support email or phone line.
+Questions or objections: write to asherf6236@gmail.com. There is no phone line.
