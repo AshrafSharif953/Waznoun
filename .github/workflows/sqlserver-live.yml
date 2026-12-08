@@ -1,0 +1,124 @@
+# Put the app in front of a real SQL Server and see what happens.
+#
+# The engine is Microsoft's own Developer edition in the official Linux container: free for test use,
+# and a real SQL Server rather than a description of one. The suite in tests/test_sqlserver_live.py
+# runs the app's own connection, table, column, preview and read code against it, and then the app
+# itself is started and driven through its Data page in a browser, so the screenshot comes from the
+# screen a person would see.
+name: SQL Server live
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mssql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the private source
+        uses: actions/checkout@v4
+        with:
+          repository: AshrafSharif953/Waznoun-src
+          token: ${{ secrets.SRC_TOKEN }}
+          path: src
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Start a real SQL Server
+        run: |
+          PW="Wz$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')"
+          echo "MSSQL_SA_PASSWORD=$PW" >> "$GITHUB_ENV"
+          docker run -d --name mssql \
+            -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=$PW" -e "MSSQL_PID=Developer" \
+            -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          docker ps --format '{{.Image}} {{.Status}}'
+
+      - name: Install the Microsoft ODBC driver for SQL Server
+        run: |
+          UB="$(lsb_release -rs)"
+          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+          curl -sSL "https://packages.microsoft.com/config/ubuntu/$UB/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list > /dev/null
+          sudo apt-get update -qq
+          sudo ACCEPT_EULA=Y apt-get install -y -qq msodbcsql18 unixodbc-dev
+          odbcinst -q -d | head -5
+
+      - name: Install the Python dependencies
+        working-directory: src
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q -r requirements.txt pyodbc pytest playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Wait for the server and record its version
+        run: |
+          SQLCMD=""
+          for t in /opt/mssql-tools18/bin/sqlcmd /opt/mssql-tools/bin/sqlcmd; do
+            if docker exec mssql test -x "$t"; then SQLCMD="$t"; break; fi
+          done
+          if [ -z "$SQLCMD" ]; then echo "no sqlcmd inside the container"; docker logs mssql | tail -20; exit 1; fi
+          for i in $(seq 1 60); do
+            if docker exec mssql "$SQLCMD" -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" > /dev/null 2>&1; then
+              echo "the server answered after $((i*3))s"; break
+            fi
+            sleep 3
+          done
+          docker exec mssql "$SQLCMD" -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "SET NOCOUNT ON; SELECT @@VERSION" | tee sqlserver-version.txt
+
+      - name: Run the app's own SQL Server tests against it
+        working-directory: src
+        env:
+          WAZNOUN_MSSQL_TEST: "1"
+          WAZNOUN_MSSQL_HOST: "127.0.0.1"
+          WAZNOUN_MSSQL_PORT: "1433"
+          WAZNOUN_MSSQL_USER: "sa"
+          WAZNOUN_MSSQL_PASSWORD: ${{ env.MSSQL_SA_PASSWORD }}
+          WAZNOUN_MSSQL_DB: "waznoun_test"
+        run: python -m pytest -q tests/test_sqlserver_live.py -p no:cacheprovider --tb=short 2>&1 | tee ../sqlserver-tests.log
+
+      - name: Connect the app to it in a browser, the way a person would
+        working-directory: src
+        env:
+          WZ_DIALECT: mssql
+          WZ_HOST: "127.0.0.1"
+          WZ_PORT: "1433"
+          WZ_DB: "waznoun_test"
+          WZ_USER: "sa"
+          WZ_PASSWORD: ${{ env.MSSQL_SA_PASSWORD }}
+        run: |
+          mkdir -p /tmp/wz out
+          export WAZNOUN_USERS=/tmp/wz/users.json WAZNOUN_SOURCES=/tmp/wz/sources.json
+          export WAZNOUN_PROJECTS=/tmp/wz/proj WAZNOUN_LANG=en
+          python -m streamlit run app.py --server.port 8599 --server.headless true \
+            --server.fileWatcherType none --browser.gatherUsageStats false > /tmp/wz/streamlit.log 2>&1 &
+          for i in $(seq 1 40); do
+            sleep 3
+            if curl -sf http://127.0.0.1:8599/_stcore/health > /dev/null; then echo "the app answered after $((i*3))s"; break; fi
+          done
+          python scripts/mssql_ui_proof.py http://127.0.0.1:8599 "$GITHUB_WORKSPACE/src/out" || true
+          tail -30 /tmp/wz/streamlit.log
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open("out/mssql-ui-report.json", encoding="utf-8"))
+          print("steps:", [s["step"] for s in d["steps"]])
+          print("errors:", d["errors"])
+          print("overview said:", (d.get("overview_text") or "")[:400])
+          sys.exit(1 if d["errors"] else 0)
+          EOF
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlserver-live
+          retention-days: 7
+          path: |
+            src/out/*.png
+            src/out/mssql-ui-report.json
+            sqlserver-version.txt
+            sqlserver-tests.log
