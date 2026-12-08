@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.70.32` · `1,052 tests passing, 3 skipped, on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
+`Version 0.70.12` · `627 tests` · `Python 3.11+` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -47,9 +47,6 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
 - A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit. Use a login that can only read: the app sends SELECT statements only and refuses anything that would change data (including SQL Server's SELECT ... INTO), but a read-only user is the guarantee that does not depend on the app.
 - Optional columns are used where they exist and ignored where they are not: discount, channel, salesperson, branch, supplier, stock.
-- A Prepare page before the upload: the columns the app reads, which ones are required (a date column and a
-  money column, and that is the whole rule), a template workbook with example rows, and a check of the file you
-  picked that says what is missing before you start.
 - Saved import profiles: the mapping you set once for a monthly export is kept under a name, and the app offers it the next time the same file arrives.
 - Automatic column detection with a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a date could be read two ways the app says so and asks.
 - A data-quality check before anything else: row count, missing values per column, duplicates, date coverage, cost coverage.
@@ -82,8 +79,6 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - A revenue bridge that adds up: volume, price, new products, lost products, with a check that the parts equal the whole.
 - Period comparison over the same customers, the same products and the same weekdays, so an unequal number of Mondays cannot fake a trend.
 - Forecast for the next period with a range and the backtest error behind it, and a plain warning when the history is too short.
-  Revenue, profit or units: pick the series. A profit forecast is allowed to come out below zero, because a loss is a
-  real answer; units come from the quantity column.
 - Ramadan and the two Eids inside the forecast, worked out offline from the Hijri calendar. They are only
   used when the data holds at least two seasons and a backtest on the last one beats the plain trend; the
   page says which of the two happened and why. Hijri dates can be a day off the announced sighting.
@@ -115,7 +110,7 @@ The exe and the installer are built by CI on Windows Server for every version, a
 ### From source
 Not available. The source has been closed since 0.69.3: this repository holds the licence, the
 documentation, the verification kit and the release notes, not the code, so there is no `git clone` that
-gives you the app and no `streamlit run` to start it. The build runs on GitLab CI on Windows Server from
+gives you the app and no `streamlit run` to start it. The build runs on CircleCI on Windows Server from
 a private repository, and each release note says what that build did and did not run.
 
 ### Online (trial)
@@ -136,24 +131,24 @@ The online build is for looking, not for real company data: the file goes to the
 
 ## How it performs on big files
 
-Measured on 2026-12-08 on a Linux machine with one Intel Xeon 6975P-C core and 1 GB of memory, one run per
-size, through the app's own loader, with an Arabic PDF and an Excel workbook built at the end:
+Measured on the development machine on 2026-12-06, one run per size, Arabic PDF, all columns kept:
 
-| rows | file size | read the file | prepare the columns | the main numbers | data-quality scan | PDF | Excel | total |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100,000 | 5.3 MB | 1.5 s | 1.1 s | 0.01 s | 0.1 s | 1.2 s | 0.9 s | **4.8 s** |
-| 400,000 | 21.3 MB | 5.9 s | 3.5 s | 0.04 s | 0.3 s | 2.7 s | 2.7 s | **15.1 s** |
+| rows | read the file | prepare the columns | the main numbers | data-quality scan | PDF | Excel | total |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 100,000 | 1.8 s | 3.3 s | 0.04 s | 0.3 s | 1.7 s | 1.7 s | **8.8 s** |
+| 400,000 (24 MB, the size of the upload limit) | 7.4 s | 5.5 s | 0.3 s | 1.3 s | 6.8 s | 6.7 s | **28 s** |
+| 1,000,000 | read by the database source | 10.9 s | 0.9 s | 3.5 s | 19.4 s | 19.4 s | **54 s** |
 
-The file shape used for both rows: date, product, category, customer, city, quantity, price, cost and revenue.
-An uploaded file is capped at 25 MB, which is around 400,000 rows of this shape. A million rows is read through a
-database source instead: an earlier run on a Windows desktop measured 54 seconds for a million rows and about
-370 MB of memory, with the same steps.
+An uploaded file is capped at 25 MB, which is around 400,000 rows of this shape; a bigger table is read
+through a database source, which is why the million-row line starts after the read. The memory a
+million rows takes is about 370 MB.
 
-These are this machine's numbers, not a promise for every laptop. A slow disk, a slower processor or the free
-online tier (about 512 MB of memory) will be slower or fail sooner. The previous table here mixed an older
-measurement from a different machine and a different column set; it has been replaced by the rows above.
+Two things got faster while measuring: the status column (return / cancelled) used to be read row by
+row in Python, and on a million rows that alone took 29 seconds. It is now read in one pass over the
+column, 11 seconds at a million rows and 5.5 at 400,000, with the same results on the same data.
 
-Every number on the screen, with the arithmetic behind it and the case where it comes out blank, is in one page: [docs/formulas.md](docs/formulas.md).
+These are this machine's numbers, not a promise for every laptop. A slow disk, a slower processor or
+the free online tier (about 512 MB of memory) will be slower or fail sooner.
 
 ## Known limits
 
@@ -194,19 +189,19 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 - Online: the file goes to the server for the session and is not saved.
 - The optional AI model is opt-in, off by default, sends summary numbers only, and never raw rows.
 
-## What this repository is, and what it is not
+## Development
 
-This repository is the product page, the documentation, the verification kit and the release notes. It does **not** hold the application's source: the source is closed, it lives in a private repository, and the build runs on a private CI project. Nothing here installs or runs on its own.
+Python 3.11 or newer. `requirements.txt` refuses an older interpreter instead of installing an
+affected `pillow` (the 3.10 line it used to fall back to is gone). The Windows installer is not
+affected either way: it ships its own Python.
 
-- `docs/` the website, the user guides, the methodology, the security notes, the verification kit, the 1.0 feature list.
-- `LICENSE`, `EULA.md`, `NOTICE.md` the terms, in plain words.
-- Releases: the Windows installer and the portable zip, each release note carrying the size and the SHA-256 of both files.
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q                      # 599 tests on Linux; the Windows build runs the same suite with 3 skipped
+python scripts/apptest_all_pages.py ar en # every page renders in both languages
+```
 
-A company that needs to read the code before deploying it, or a reviewer asked to assess it, gets read access under the licence instead of a copy in public: see [NOTICE](NOTICE.md).
-
-## Where the numbers in these notes come from
-
-Every release note says which steps ran on the Windows build machine: the test suite (1,052 tests, 3 of them skipped on Windows), the page smoke test in both languages, the 30-file verification kit, the dependency audit and the software bill of materials. The figures in this README are read from that log, not from a developer's laptop.
+Layout: `app.py` (Streamlit UI), `waznoun/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: it is published by hand once the batch of changes in it is finished, and the release notes say what has and has not been tried on Windows.
 
 ## The build is not code signed
 
@@ -222,10 +217,10 @@ If Windows marked the file as blocked after the download, right-click it, choose
 If you would rather check before running: the source is closed, so you cannot rebuild the exe from this
 repository. What you can check is the arithmetic: the verification kit in `docs/verify/` carries small
 files with every expected number worked out by hand, and each release note gives the size and the
-SHA-256 of both files in it. The build itself runs on GitLab CI on Windows Server, and the release notes
+SHA-256 of both files in it. The build itself runs on CircleCI on Windows Server, and the release notes
 say which steps ran on that machine.
 
-What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. Signing needs a paid certificate, so the build stays unsigned and Windows will warn on first run: click **More info**, then **Run anyway**. Before running it, check the file against the SHA-256 in the release notes (`certutil -hashfile Waznoun-Setup-X.exe SHA256`). The warning, the click path and the fingerprints of each published build are on one page: [docs/smartscreen.md](docs/smartscreen.md). The source is closed since 0.69.3, so the honest way to check the arithmetic is the verification kit in `docs/verify/`, not reading the code.
+What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. Signing needs a paid certificate, so the build stays unsigned and Windows will warn on first run: click **More info**, then **Run anyway**. Before running it, check the file against the SHA-256 in the release notes (`certutil -hashfile Waznoun-Setup-X.exe SHA256`). The source is closed since 0.69.3, so the honest way to check the arithmetic is the verification kit in `docs/verify/`, not reading the code.
 
 ## The counters
 
@@ -248,7 +243,7 @@ set WAZNOUN_OPEN_COUNTER_URL=         # the older override still works (device e
 
 ## Licence
 
-Free to use, closed source. Install it and use it; do not copy, modify or redistribute it. No paid version, no licence key. Releases up to and including 0.69.x were published under MIT and stay MIT for anyone who obtained them then. See [LICENSE](LICENSE), [NOTICE](NOTICE.md), [Terms of use](docs/legal/terms.en.md) and [Privacy policy](docs/legal/privacy.en.md).
+Free to use, closed source. Install it and use it; do not copy, modify or redistribute it. No paid version, no licence key. Releases up to and including 0.69.x were published under MIT and stay MIT for anyone who obtained them then. See [LICENSE](LICENSE), [Terms of use](docs/legal/terms.en.md) and [Privacy policy](docs/legal/privacy.en.md).
 
 ---
 

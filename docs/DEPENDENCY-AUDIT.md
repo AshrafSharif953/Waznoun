@@ -28,13 +28,18 @@ Result of the run on 8 December 2026, on the Linux build machine with Python 3.1
 | The one package | `pillow` 12.3.0: 42 findings from `pip-audit` (62 records in OSV) |
 
 That is not a count of problems in the shipped build, and it must not be read as one. `pillow` 12.3.0
-is what a **Python 3.10** machine resolves, because the fixed release cannot be installed there.
-`requirements.txt` carries two lines for exactly this reason:
+is what a **Python 3.10** machine used to resolve, because the fixed release cannot be installed there.
 
-- on 3.11 and newer, `pillow>=13.0.0,<14` applies, and that is what the Windows installer is built
-  with (the build machine runs Python 3.13);
-- on 3.10, `pillow>=12.3.0,<13` applies, and that machine ends up on a release the database still
-  lists.
+Since 8 December 2026 that fallback is gone. **Python 3.11 is the minimum for a source install**, and it
+is enforced rather than recommended:
+
+- `requirements.txt` asks for `pillow>=13.0.0,<14` with no version-conditional second line, and carries a
+  line marked `python_version < "3.11"` that names no real package, so pip stops there and installs
+  nothing instead of resolving the older `pillow`;
+- starting the app (`run_waznoun.py`) refuses anything older than 3.11, with the reason in the message;
+- the README says 3.11+ and nothing else.
+
+The Windows installer was never affected: it ships its own Python (3.13 on the build machine).
 
 Asked about the version that actually ships, the same database answers with nothing: an OSV query for
 `pillow` 13.0.0 on 8 December 2026 returned **zero** advisories.
@@ -49,8 +54,8 @@ version in the bundle) and `pip-audit.json` from the same machine; both are atta
 If a future build's SBOM ever shows a different `pillow`, the audit file next to that release is the one
 that counts, not this page.
 
-One consequence worth saying out loud: a **source** install on Python 3.10 gets the affected `pillow`.
-The installer is not affected, and Python 3.11 or newer is what a source install should use.
+One consequence worth saying out loud: the 42 findings belong to an interpreter the app no longer
+accepts. Nothing in the shipped build carries that `pillow`.
 
 The other 60 packages resolved clean on the machine above.
 
