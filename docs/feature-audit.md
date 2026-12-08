@@ -306,7 +306,7 @@
 | 185 | Memory-Efficient Processing | كامل | waznoun/memory.py: shrink (أعداد أضيق + نصوص متكررة كتصنيف) وread_in_batches/count_rows_in_batches، مربوط في incremental.load | — |
 | 186 | Performance Monitoring | كامل | scripts/bench_large.py + docs/METHODOLOGY.md | — (قياس المسار كله وذروة الذاكرة) |
 | 187 | Detailed Error Messages | كامل | رسائل خطأ مترجمة لكل حالة مع السبب | — |
-| 188 | Automated Regression Tests | كامل | 549 تست + اختبار كل صفحة بلغتين في CI | — |
+| 188 | Automated Regression Tests | كامل | اختبارات آلية على كل مسار + اختبار كل صفحة بلغتين في CI (العدد الحقيقي في سجل آخر بناء، مش رقم مكتوب هنا) | — |
 | 189 | Data Integrity Validation | كامل | reconcile (قبل/بعد/داخل التحليل) | — |
 | 190 | Reproducible Analysis | كامل | المشروع بيحفظ الملف والتنظيف والفلاتر | — |
 | 191 | Calculation Transparency | كامل | trust.py + شرح كل نقطة في health + صيغ المؤشرات | — |
