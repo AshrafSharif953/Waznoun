@@ -184,4 +184,5 @@ jobs:
             src/dist/Waznoun-windows-*.zip
             src/msix-proof.json
             src/msix-screenshot.png
+            src/msix-shot-*.png
             src/wack-report.xml
