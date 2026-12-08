@@ -7,7 +7,7 @@ stored after it.
 
 ## Which deployment is live
 
-- **Live: <https://rasdix-app.onrender.com/>.** This is the only online trial, and it is what the README,
+- **Live: <https://waznoun-app.onrender.com/>.** This is the only online trial, and it is what the README,
   the landing page and the Store listing point at.
 - **Dead history: <https://rasdix.streamlit.app/>.** The old Streamlit Community Cloud deployment. It now
   redirects to a Streamlit sign-in page, so it cannot serve as a public trial. Do not link it again.
