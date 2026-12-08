@@ -54,6 +54,20 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           pyinstaller waznoun.spec --noconfirm --clean
+          # the kit fails a package that ships archive files, and every test suite inside a
+          # dependency is dead weight a fresh download has to carry: drop both, then let the bundle
+          # check and the packaged proof below prove the app still runs
+          $trimmed = 0
+          $gz = Get-ChildItem "dist/Waznoun" -Recurse -Include *.gz -File
+          $trimmed += $gz.Count
+          $gz | Remove-Item -Force
+          foreach ($leaf in @("tests", "test", ".agents")) {
+            Get-ChildItem "dist/Waznoun" -Recurse -Directory -Filter $leaf -ErrorAction SilentlyContinue | ForEach-Object {
+              $trimmed += @(Get-ChildItem $_.FullName -Recurse -File).Count
+              Remove-Item $_.FullName -Recurse -Force
+            }
+          }
+          Write-Host ("trimmed {0} unused files from the bundle" -f $trimmed)
           python scripts/check_bundle.py dist/Waznoun/Waznoun.exe
           $v = (Select-String -Path waznoun/__init__.py -Pattern '__version__ = "([^"]+)"').Matches[0].Groups[1].Value
           Write-Host "version $v"
