@@ -54,11 +54,21 @@
   // The app answers /favicon.png with a real PNG only once Streamlit is up.
   // While the free instance spins up, Render serves an HTML page instead, so the image fails.
   var tries = 0;
+  var coldHoldMs = 42000;   // measured: the server answers at ~25s but Streamlit paints at ~64s
   function probe(){
     tries++;
     var img = new Image();
     var done = false;
-    img.onload = function(){ if(!done){ done = true; location.replace(APP); } };
+    img.onload = function(){
+      if (done) return;
+      done = true;
+      var sinceOpen = Date.now() - started;
+      if (sinceOpen < 4000) { location.replace(APP); return; }   // already warm: go straight in
+      // Cold: the server answers long before Streamlit paints its first screen, and that gap is a blank
+      // page. Keep our own screen up through it instead of handing the visitor an empty window.
+      note.textContent = "النسخة صحيت، ثانية كمان وتفتح.";
+      setTimeout(function(){ location.replace(APP); }, coldHoldMs);
+    };
     img.onerror = function(){
       if (done) return;
       done = true;
