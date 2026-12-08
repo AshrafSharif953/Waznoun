@@ -7,7 +7,7 @@ stored after it.
 
 ## Which deployment is live
 
-- **Live: <https://waznoun.streamlit.app/>.** This is the online trial, and it is what the README, the landing
+- **Live: <https://waznoun.duckdns.org/>.** This is the online trial, and it is what the README, the landing
   page and the download page point at.
 - **Retired: <https://waznoun-app.onrender.com/>.** The previous free Render deployment. Nothing points at it
   any more and its keep-warm job is switched off; it broke on large files.
