@@ -48,6 +48,6 @@ works in one colour, and turns into a watermark on a report cover.
 ## Before publishing
 
 - Links in both landing pages point at `github.com/AshrafSharif953/Waznoun` (repo renamed 6 Dec 2026).
-- The online trial link points at `https://waznoun-app.onrender.com/`, which returned "Not Found" on 6 Dec 2026;
-  check the Render service before publishing.
+- The online trial link points at `https://waznoun.streamlit.app/`. The old Render host
+  (`waznoun-app.onrender.com`) is retired: nothing points at it, and it should not be linked again.
 - The landing page must replace `docs/index.html` only after the app repo's own rename lands.

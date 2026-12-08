@@ -9,8 +9,8 @@ stored after it.
 
 - **Live: <https://waznoun.streamlit.app/>.** This is the online trial, and it is what the README, the landing
   page and the download page point at.
-- **Old host: <https://waznoun-app.onrender.com/>.** The previous free Render deployment. It is kept running
-  but nothing points at it any more: it breaks on large files.
+- **Retired: <https://waznoun-app.onrender.com/>.** The previous free Render deployment. Nothing points at it
+  any more and its keep-warm job is switched off; it broke on large files.
 - **Dead history: <https://rasdix.streamlit.app/>.** The first Streamlit Community Cloud deployment, under the
   product's former name. Do not link it again.
 
