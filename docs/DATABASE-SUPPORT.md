@@ -1,7 +1,7 @@
 # Connecting to a real database: what is tested, and what is not
 
 Waznoun can read from PostgreSQL, MySQL/MariaDB, SQL Server and SQLite. This page says which of those
-paths are exercised by an automated test against a real server, and which are only exercised as far as a
+paths are exercised by an automated test against a local SQL Server instance (LocalDB), and which are only exercised as far as a
 connection can be built without one.
 
 ## The four paths

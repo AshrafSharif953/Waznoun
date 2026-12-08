@@ -2,16 +2,16 @@
 
 **Business analytics that runs on your own machine. Turn a messy sales export into clear answers, and get a report you can hand to someone.**
 
-Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no tracking and no ads. Two anonymous counters (one per device, one per report) send the app version and nothing else, and both can be switched off. A trial build also runs online in the browser, and says plainly that uploads go to the server and are kept only for the session.
+Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no tracking and no ads. Two anonymous counters (one per device, one per report) send the app version and nothing else, and both can be switched off.
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
 `Version 0.70.33` · `Python 3.11+` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
-Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
+Landing page: https://ashrafsharif953.github.io/Waznoun/ · Download for Windows: https://github.com/AshrafSharif953/Waznoun/releases/latest
 
-![Home page, Arabic](docs/screenshots/home_ar.png)
+![Overview, Arabic](docs/screenshots/home_ar.png)
 
 ---
 
@@ -29,13 +29,13 @@ Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https:
 
 ## Screenshots
 
-| Cleaning studio | Period comparison |
+| Cleaning studio | Overview |
 |---|---|
-| ![Cleaning](docs/screenshots/cleaning_ar.png) | ![Compare two periods](docs/screenshots/compare_ar.png) |
+| ![Cleaning](docs/screenshots/cleaning_ar.png) | ![Overview](docs/screenshots/overview_ar.png) |
 
-| Overview | Report (Arabic PDF) |
+| Sales analytics | Report (Arabic PDF) |
 |---|---|
-| ![Overview](docs/screenshots/overview_ar.png) | ![Arabic PDF report](docs/screenshots/report_ar.png) |
+| ![Sales analytics](docs/screenshots/sales_ar.png) | ![Arabic PDF report](docs/screenshots/report_ar.png) |
 
 A full report you can open before running anything: [sample Arabic PDF report](docs/sample/waznoun-sample-report-ar.pdf) (built from the demo store, fake data).
 
@@ -44,7 +44,7 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 ## Features
 
 **Read the file**
-- CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
+- CSV, Excel (multi-sheet), JSON, XML, Parquet, a Google Sheet shared by link (read as CSV), and a local SQLite file.
 - A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit. Use a login that can only read: the app sends SELECT statements only and refuses anything that would change data (including SQL Server's SELECT ... INTO), but a read-only user is the guarantee that does not depend on the app.
 - Optional columns are used where they exist and ignored where they are not: discount, channel, salesperson, branch, supplier, stock.
 - Saved import profiles: the mapping you set once for a monthly export is kept under a name, and the app offers it the next time the same file arrives.
@@ -113,16 +113,10 @@ documentation, the verification kit and the release notes, not the code, so ther
 gives you the app and no `streamlit run` to start it. The build runs on CircleCI on Windows Server from
 a private repository, and each release note says what that build did and did not run.
 
-### Online (trial)
-- **Live: <https://rasdix-app.onrender.com/>** (free instance, first load can take up to a minute).
-- Legacy: <https://rasdix.streamlit.app/> was the Streamlit Community Cloud deployment. It now sends a
-  visitor to a Streamlit sign-in page, so it is no longer the public trial; it is listed here as history.
-
-Both hostnames still carry the product's old name. That is deliberate: they are hostnames of free hosting
-accounts, not strings in the app, and moving them means standing up a new service. Everything inside the
-product says Waznoun.
-
-The online build is for looking, not for real company data: the file goes to the server and is kept only for the session. It saves nothing and needs no account. See [docs/DEPLOY.md](docs/DEPLOY.md).
+### Online
+There is no online trial linked from here at the moment. The old one ran at a hosting address that carries
+the product's former name, and it is being moved to a Waznoun address; until that is done, the Windows
+build is the way to run it. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## First five minutes
 
@@ -157,9 +151,9 @@ the free online tier (about 512 MB of memory) will be slower or fail sooner.
 
 ## Known limits
 
-- The Windows build was run on a real Windows desktop on 2026-12-05: the installer went on and the app opened and worked. Still untested: the code signing, the weekly import task through Task Scheduler, and a real SQL Server connection.
+- The Windows build was run on a real Windows desktop on 2026-12-05: the installer went on and the app opened and worked. Still untested: the code signing, the weekly import task through Task Scheduler, and SQL Server against a production server (the automated test uses a local SQL Server instance, LocalDB).
 - No code signing: SmartScreen warns on first run.
-- PostgreSQL 16.2 (50,000 rows) and MariaDB 10.11 (20,000 rows) were run against real local servers: connection, table list, columns, preview, column roles, full read, a manual query, a refused write, a read-only user, the 20-second timeout and the row cap all behaved. SQL Server has not been run against a real server, and it also needs Microsoft's ODBC driver on the machine.
+- PostgreSQL 16.2 (50,000 rows) and MariaDB 10.11 (20,000 rows) were run against real local servers: connection, table list, columns, preview, column roles, full read, a manual query, a refused write, a read-only user, the 20-second timeout and the row cap all behaved. SQL Server was tested against a local SQL Server instance (LocalDB 16.0 with ODBC Driver 18), not a production server, and it needs Microsoft's ODBC driver on the machine.
 - The online trial cannot reach a database server. It accepts an uploaded SQLite file instead.
 - Database connections do not force TLS from inside the app: for a server across the internet, use the server's own TLS setting (PostgreSQL `sslmode`, MySQL `require_secure_transport`) or a tunnel. On a local network this does not come up.
 - The online trial runs on a free tier with about 512 MB of memory, so a very large file can fail there while the desktop build handles it.
@@ -202,7 +196,7 @@ affected either way: it ships its own Python.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 599 tests on Linux; the Windows build runs the same suite with 3 skipped
+python -m pytest -q                      # 1,014 tests on Linux; the Windows CI job runs the full suite, including the Windows-only files
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -275,7 +269,6 @@ Waznoun بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات و
 
 **تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Waznoun/releases/latest) نزّل `Waznoun-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Waznoun.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 
-**أونلاين للتجربة**: https://rasdix-app.onrender.com/ (نسخة Streamlit القديمة بقت بتطلب تسجيل دخول، فمش لينك عام) — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ. السيرفر مجاني، فأول تحميل ممكن ياخد لحد دقيقة وهو بيصحى.
 
 **الحدود**: نسخة ويندوز اتجربت على جهاز ويندوز حقيقي يوم 5 ديسمبر (التنصيب اشتغل والبرنامج فتح واشتغل)، وأي نسخة أحدث بتتنشر قبل ما حد يفتحها — وكل إصدار بيقول إيه اللي اتجرب وإيه اللي لسه. الملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
