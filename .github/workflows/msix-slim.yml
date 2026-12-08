@@ -1,0 +1,58 @@
+name: MSIX only
+
+# Copies the single MSIX out of an existing windows-msix artifact, so the
+# download for a manual Partner Center upload is 139 MB instead of 372 MB.
+# It rebuilds nothing: the bytes are the ones that already passed the tests
+# and the WACK, and the SHA256 is checked against the hash recorded for
+# 0.70.33 before the artifact is published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run id whose waznoun-windows artifact holds the MSIX
+        required: false
+        default: "48027733305"
+      expected_sha256:
+        description: SHA256 the MSIX must have
+        required: false
+        default: "35FC00B2DEA66EE91E3244B1A5C217EB392146AB5D5E5186FC61962BCEA5E251"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  slim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the built artifact and keep only the MSIX
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+          WANT: ${{ inputs.expected_sha256 }}
+        run: |
+          set -euo pipefail
+          AID=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" \
+            | python3 -c 'import json,sys;print([a["id"] for a in json.load(sys.stdin)["artifacts"] if a["name"]=="waznoun-windows"][0])')
+          echo "artifact id: $AID"
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/${AID}/zip" -o full.zip
+          ls -l full.zip
+          mkdir -p out
+          unzip -o -j full.zip 'dist/Waznoun-*-x64.msix' -d out
+          ls -l out
+          GOT=$(sha256sum out/*.msix | cut -d' ' -f1 | tr 'a-f' 'A-F')
+          echo "sha256: $GOT"
+          if [ "$GOT" != "$WANT" ]; then
+            echo "MSIX hash does not match the tested package: got $GOT want $WANT"
+            exit 1
+          fi
+          echo "MSIX is byte-identical to the tested package"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waznoun-msix-only
+          path: out/*.msix
+          retention-days: 5
+          if-no-files-found: error
