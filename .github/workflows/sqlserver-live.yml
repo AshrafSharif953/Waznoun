@@ -32,7 +32,8 @@ jobs:
 
       - name: Start a real SQL Server
         run: |
-          PW="Wz$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')"
+          PW="Wz$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')!9"
+          echo "::add-mask::$PW"
           echo "MSSQL_SA_PASSWORD=$PW" >> "$GITHUB_ENV"
           docker run -d --name mssql \
             -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=$PW" -e "MSSQL_PID=Developer" \
@@ -42,7 +43,9 @@ jobs:
       - name: Install the Microsoft ODBC driver for SQL Server
         run: |
           UB="$(lsb_release -rs)"
-          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+          # the runner already carries a microsoft-prod keyring, so dearmor is replaced by dropping the
+          # armored key where apt reads it: gpg --dearmor without a tty cannot answer its overwrite prompt
+          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc > /dev/null
           curl -sSL "https://packages.microsoft.com/config/ubuntu/$UB/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list > /dev/null
           sudo apt-get update -qq
           sudo ACCEPT_EULA=Y apt-get install -y -qq msodbcsql18 unixodbc-dev
