@@ -1,8 +1,8 @@
 # Connecting to a real database: what is tested, and what is not
 
 Waznoun can read from PostgreSQL, MySQL/MariaDB, SQL Server and SQLite. This page says which of those
-paths are exercised by an automated test, and which are only exercised as far as a connection can be
-built without a server.
+paths are exercised by an automated test against a real server, and which are only exercised as far as a
+connection can be built without one.
 
 ## The four paths
 
@@ -11,7 +11,7 @@ built without a server.
 | SQLite | built in | none | Yes: a real file is created, written and read in every run |
 | PostgreSQL | psycopg2 | `psycopg2-binary` (shipped) | No |
 | MySQL / MariaDB | pymysql | `pymysql` (shipped) | No |
-| SQL Server | pyodbc | `pyodbc` plus an ODBC driver (not shipped) | No |
+| SQL Server | pyodbc | `pyodbc` plus an ODBC driver (not shipped) | Yes: a real LocalDB instance on the Windows CI runner |
 
 ## What every path has, and is tested for
 
@@ -43,13 +43,25 @@ server. Two things have to be true on the machine:
 If either is missing the app says so, and names the package. It does not pretend the connection failed
 for another reason.
 
-**A live SQL Server was not tested, and this is why.** The machine this build was made on has no Docker
-daemon, no SQL Server instance, no `sqlcmd` and no ODBC driver, so there was nothing to connect to; the
-shared Windows runner that builds the installer has no SQL Server service either, and a shared runner
-cannot be given one. What is tested is everything that runs before the driver is reached: the URL, the
-escaping, the redaction, the read-only guard including `SELECT ... INTO`, the bracket quoting, and the
-`driver_missing` answer when the driver is absent. The connection itself, the schema listing and the
-preview on SQL Server remain unverified here and are stated as unverified rather than claimed.
+**A live SQL Server is tested, on every build.** The Windows CI job `windows_sqlserver_localdb` does this
+on a fresh Windows VM before it runs the live tests:
+
+1. installs LocalDB from Microsoft's own `SqlLocalDB.msi` (silent, exit code checked);
+2. runs `sqllocaldb create waznoun-test -s`, which creates and starts a real instance;
+3. installs the Microsoft ODBC Driver 18 for SQL Server;
+4. runs `tests/test_sqlserver_live.py` against it with `WAZNOUN_MSSQL_INTEGRATED=1` and
+   `WAZNOUN_MSSQL_HOST=(localdb)\waznoun-test`.
+
+On 8 December 2026 that job passed with `6 passed, 1 skipped`: the connection, the table list, the
+columns, the preview, a full read that computes the KPIs over a table with Arabic product and customer
+names, dates and decimals, and the refusal of a write. The skipped test is the wrong-password case, which
+cannot run in that mode because an integrated connection carries no password. The unit tests still cover
+the password path, the URL, the escaping, the redaction, the read-only guard including `SELECT ... INTO`,
+the bracket quoting, and the `driver_missing` answer.
+
+What is still not covered: a SQL Server reached with a SQL login and password over a network (unit-tested
+only), Azure SQL, and a domain-joined machine. The local instance proves the driver, the dialect, the
+schema listing, the preview and the read; it does not prove a customer's own server.
 
 A user who wants to confirm it on their own instance can: install `pyodbc` and the ODBC driver, enter
 the host, port, database and user on the database screen, and press test. The screen reports the same

@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.70.12` · `627 tests` · `Python 3.11+` · `Licence: Waznoun Free Edition (free to use, closed source)`
+`Version 0.70.33` · `Python 3.11+` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -114,8 +114,13 @@ gives you the app and no `streamlit run` to start it. The build runs on CircleCI
 a private repository, and each release note says what that build did and did not run.
 
 ### Online (trial)
-- Streamlit Community Cloud: https://rasdix.streamlit.app/
-- Render: https://rasdix-app.onrender.com/ (free instance, first load can take up to a minute)
+- **Live: <https://rasdix-app.onrender.com/>** (free instance, first load can take up to a minute).
+- Legacy: <https://rasdix.streamlit.app/> was the Streamlit Community Cloud deployment. It now sends a
+  visitor to a Streamlit sign-in page, so it is no longer the public trial; it is listed here as history.
+
+Both hostnames still carry the product's old name. That is deliberate: they are hostnames of free hosting
+accounts, not strings in the app, and moving them means standing up a new service. Everything inside the
+product says Waznoun.
 
 The online build is for looking, not for real company data: the file goes to the server and is kept only for the session. It saves nothing and needs no account. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -231,7 +236,8 @@ Two anonymous counters, and nothing else, so the usage numbers are real numbers 
 
 Each request carries the app version in the user agent and nothing else: no file name, no file content, no customer, no name, no device id, no cookie, no session id, and no IP address is kept by us. The anonymous hash that lets the app recognise its own device stays on the machine and is never part of a request. Requests run in a background thread, are never retried in the same run, and every failure is swallowed, so the app behaves exactly the same with no internet or with the counter service down. The in-app privacy page says the same thing in all five languages.
 
-They point at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/devices` and `.../reports`); the numbers are read from `https://abacus.jasoncameron.dev/get/rasdix/devices` and `.../get/rasdix/reports`. To turn them off, or to point them somewhere you control:
+They point at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/devices` and `.../reports`); the numbers are read from `https://abacus.jasoncameron.dev/get/rasdix/devices` and `.../get/rasdix/reports`. The namespace in those URLs stays `rasdix` on purpose: the service counts per key,
+so renaming it would reset both numbers to zero. To turn them off, or to point them somewhere you control:
 
 ```
 set WAZNOUN_COUNTER=off               # nothing is sent at all
@@ -269,7 +275,7 @@ Waznoun بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات و
 
 **تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Waznoun/releases/latest) نزّل `Waznoun-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Waznoun.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 
-**أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ. السيرفر مجاني، فأول تحميل ممكن ياخد لحد دقيقة وهو بيصحى.
+**أونلاين للتجربة**: https://rasdix-app.onrender.com/ (نسخة Streamlit القديمة بقت بتطلب تسجيل دخول، فمش لينك عام) — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ. السيرفر مجاني، فأول تحميل ممكن ياخد لحد دقيقة وهو بيصحى.
 
 **الحدود**: نسخة ويندوز اتجربت على جهاز ويندوز حقيقي يوم 5 ديسمبر (التنصيب اشتغل والبرنامج فتح واشتغل)، وأي نسخة أحدث بتتنشر قبل ما حد يفتحها — وكل إصدار بيقول إيه اللي اتجرب وإيه اللي لسه. الملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 

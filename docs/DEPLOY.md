@@ -5,6 +5,16 @@ The online trial exists so someone can try Waznoun before installing anything. I
 on every page: whatever is uploaded goes to the server that runs the page, for that session only, and nothing is
 stored after it.
 
+## Which deployment is live
+
+- **Live: <https://rasdix-app.onrender.com/>.** This is the only online trial, and it is what the README,
+  the landing page and the Store listing point at.
+- **Dead history: <https://rasdix.streamlit.app/>.** The old Streamlit Community Cloud deployment. It now
+  redirects to a Streamlit sign-in page, so it cannot serve as a public trial. Do not link it again.
+
+The hostname carries the product's old name because it belongs to a free hosting account, not to the code.
+Renaming it would mean a new deployment; nothing inside the product uses the old name.
+
 ## What the deployment needs
 
 - This repository, public. Entry point: `app.py`.
