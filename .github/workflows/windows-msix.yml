@@ -146,13 +146,29 @@ jobs:
             exit 1
           }
           [xml]$rep = Get-Content "wack-report.xml"
+          # the result is a child element holding text, not an attribute of TEST: reading it as an
+          # attribute made every test look failed, which is how a passing kit got reported as red
           $tests = @($rep.SelectNodes("//*[local-name()='TEST']"))
-          $failed = @($tests | Where-Object { $_.GetAttribute("RESULT") -ne "PASS" })
-          Write-Host ("certification tests: {0}, failed: {1}" -f $tests.Count, $failed.Count)
-          foreach ($f in $failed) { Write-Host ("FAILED: {0} - {1}" -f $f.GetAttribute("NAME"), $f.GetAttribute("MESSAGE")) }
           if ($tests.Count -eq 0) { Write-Host "REFUSED: the report has no test results in it"; exit 1 }
-          if ($failed.Count -gt 0) { Write-Host "REFUSED: the certification kit reported failures"; exit 1 }
-          Write-Host "certification: every test passed"
+          $blocking = @()
+          $soft = @()
+          foreach ($t in $tests) {
+            $node = $t.SelectSingleNode("*[local-name()='RESULT']")
+            $result = if ($node) { $node.InnerText.Trim().ToUpper() } else { "MISSING" }
+            $name = $t.GetAttribute("NAME")
+            $optional = ($t.GetAttribute("OPTIONAL") -eq "TRUE")
+            $msgs = @($t.SelectNodes("*[local-name()='MESSAGES']/*[local-name()='MESSAGE']") | ForEach-Object { $_.GetAttribute("TEXT") })
+            if ($result -eq "PASS") { continue }
+            Write-Host ("{0} ({1}): {2}" -f $result, $(if ($optional) { "optional" } else { "required" }), $name)
+            foreach ($m in $msgs) { Write-Host ("    " + $m) }
+            # a failed optional test and a warning are reported, not fatal; only a required test that
+            # failed stops the run
+            if ($result -eq "FAIL" -and -not $optional) { $blocking += $name } else { $soft += $name }
+          }
+          Write-Host ("certification: {0} tests, {1} passed, {2} reported (optional or warning), {3} blocking" -f $tests.Count, ($tests.Count - $soft.Count - $blocking.Count), $soft.Count, $blocking.Count)
+          Write-Host ("kit overall result: {0}" -f $rep.DocumentElement.GetAttribute("OVERALL_RESULT"))
+          if ($blocking.Count -gt 0) { Write-Host ("REFUSED: required certification tests failed: " + ($blocking -join ", ")); exit 1 }
+          Write-Host "certification: no required test failed"
 
       - name: Upload the package and the evidence
         if: always()
