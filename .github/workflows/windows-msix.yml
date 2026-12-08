@@ -91,8 +91,11 @@ jobs:
               Write-Host "STEP FAILED: $label (error lines withheld: they can quote private build-script source)"
               exit 1
             }
-            ($out -split "`n") | Where-Object { $_ -match '^(built |signed|package |certificate|running as|makeappx)' } |
-              ForEach-Object { Write-Host $_ }
+            # everything the script printed, minus the PowerShell error-record bodies (those quote script lines)
+            ($out -split "`n") | Where-Object {
+              $_ -notmatch '\.ps1:\d+' -and $_ -notmatch 'CategoryInfo' -and $_ -notmatch 'FullyQualifiedErrorId' -and
+              $_ -notmatch 'A parameter cannot be found' -and $_ -notmatch '^\s*\+' -and $_.Trim()
+            } | Select-Object -Last 60 | ForEach-Object { Write-Host $_ }
             Write-Host "step ok: $label"
           }
 
@@ -131,6 +134,25 @@ jobs:
             exit 1
           }
           Write-Host "manifest inside the package: correct"
+
+      - name: Verify the certification report
+        working-directory: src
+        shell: pwsh
+        run: |
+          # a green pipeline that skipped the certification kit is worse than a red one, so this step fails
+          # unless Microsoft's own report exists and has no failed test in it
+          if (-not (Test-Path "wack-report.xml")) {
+            Write-Host "REFUSED: the Windows App Certification Kit produced no report, so certification did not run"
+            exit 1
+          }
+          [xml]$rep = Get-Content "wack-report.xml"
+          $tests = @($rep.SelectNodes("//*[local-name()='TEST']"))
+          $failed = @($tests | Where-Object { $_.GetAttribute("RESULT") -ne "PASS" })
+          Write-Host ("certification tests: {0}, failed: {1}" -f $tests.Count, $failed.Count)
+          foreach ($f in $failed) { Write-Host ("FAILED: {0} - {1}" -f $f.GetAttribute("NAME"), $f.GetAttribute("MESSAGE")) }
+          if ($tests.Count -eq 0) { Write-Host "REFUSED: the report has no test results in it"; exit 1 }
+          if ($failed.Count -gt 0) { Write-Host "REFUSED: the certification kit reported failures"; exit 1 }
+          Write-Host "certification: every test passed"
 
       - name: Upload the package and the evidence
         if: always()
