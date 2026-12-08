@@ -208,4 +208,6 @@ jobs:
             src/msix-screenshot.png
             src/msix-shot-*.png
             src/msix-report-check.pdf
+            src/msix-report-check.json
+            src/msix-report-page.png
             src/wack-report.xml
