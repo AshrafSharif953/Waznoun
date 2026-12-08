@@ -1,28 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waznoun — تقرير مبيعات جاهز من ملف Excel</title>
-<meta name="description" content="أداة مجانية بتقرا ملف مبيعات Excel أو CSV وتطلع تقرير عربي جاهز للإدارة: إيه اللي بيبيع، مين بطّل يشترى، والفرق بين الشهرين. تشتغل أوفلاين.">
+<title>Waznoun - a sales report ready from an Excel file</title>
+<meta name="description" content="Free offline sales analytics for Windows: read a messy Excel or CSV sales export, see exactly what was cleaned, and export a report management can act on.">
 <meta name="theme-color" content="#0E3B2E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Waznoun — تقرير مبيعات جاهز من ملف Excel">
-<meta property="og:description" content="ملف مبيعات فوضوي بيدخل، وتقرير جاهز للإدارة بيطلع. أوفلاين على ويندوز، عربي أولًا، مجاني بالكامل.">
-<meta property="og:image" content="https://ashrafsharif953.github.io/Waznoun/brand/social/social-preview-1280x640.png">
+<meta property="og:title" content="Waznoun - a sales report ready from an Excel file">
+<meta property="og:description" content="A messy sales export goes in, a report management can act on comes out. Offline on Windows, Arabic-first, free.">
+<meta property="og:image" content="https://ashrafsharif953.github.io/Waznoun/brand/social/social-preview-en-1280x640.png">
 <meta property="og:url" content="https://ashrafsharif953.github.io/Waznoun/">
-<meta name="twitter:image" content="https://ashrafsharif953.github.io/Waznoun/brand/social/social-preview-1280x640.png">
+<meta name="twitter:image" content="https://ashrafsharif953.github.io/Waznoun/brand/social/social-preview-en-1280x640.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="32x32 48x48">
-<link rel="icon" type="image/png" href="brand/logos/waznoun-icon-64.png" sizes="64x64">
-<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="brand/tokens/tokens.css">
 <style>
-@font-face{font-family:'Alexandria';src:url('../fonts/Alexandria.ttf');font-weight:100 900;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-Regular.ttf');font-weight:400;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-SemiBold.ttf');font-weight:600;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700;font-display:swap}
-@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans.ttf');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Alexandria';src:url('fonts/Alexandria.ttf');font-weight:100 900;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-Regular.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-SemiBold.ttf');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/IBMPlexSans.ttf');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--wz-paper);color:var(--wz-ink);font-family:var(--wz-font-text);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
@@ -120,6 +117,11 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
   .step{border-left:0;border-top:1px solid var(--wz-line)}
   nav .links{display:none}
 }
+
+@media(max-width:560px){
+  nav .inner{gap:10px}
+  nav .inner .btn{font-size:13px;padding:9px 12px;white-space:nowrap}
+}
 </style>
 <link rel="preload" href="brand/fonts/Alexandria.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="brand/fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -130,120 +132,70 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
   {
    "@type": "SoftwareApplication",
    "name": "Waznoun",
-   "alternateName": "وَزْنون",
+   "alternateName": "\u0648\u064e\u0632\u0652\u0646\u0648\u0646",
    "applicationCategory": "BusinessApplication",
    "applicationSubCategory": "Sales analytics",
    "operatingSystem": "Windows 10, Windows 11",
-   "inLanguage": "ar",
+   "inLanguage": "en",
    "isAccessibleForFree": true,
    "url": "https://ashrafsharif953.github.io/Waznoun/",
    "downloadUrl": "https://github.com/AshrafSharif953/Waznoun/releases/latest",
    "license": "https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE",
-   "description": "أداة مجانية بتقرا ملف مبيعات Excel أو CSV وتطلع تقرير عربي جاهز للإدارة: إيراد وهامش، أصناف خاسرة، عملاء بطّلوا يشتروا، والفرق بين الشهرين. تشتغل أوفلاين على ويندوز."
+   "description": "Free offline sales analytics for Windows. Reads an Excel or CSV sales export, cleans it, shows exactly what changed, and exports a report management can act on: revenue and margin, losing products, customers who stopped buying, and the gap between two periods."
   },
   {
    "@type": "FAQPage",
    "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "بيشتغل من غير إنترنت؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "أيوه. نسخة ويندوز بتشتغل أوفلاين بالكامل: مفيش حساب أونلاين (وفيه حسابات محلية اختيارية)، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النت مطلوب بس وقت التنزيل."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "بياخد ملف إيه؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "ملف مبيعات Excel (.xlsx) أو CSV، أو اتصال قراءة فقط بقاعدة بيانات SQL. الأعمدة المتوقعة: تاريخ، صنف، كمية، وسعر أو إيراد — وعميل لو موجود."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "فيه نسخة مدفوعة؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "لأ. مجاني بالكامل للاستخدام الداخلي في أي شركة: مفيش اشتراك ولا نسخة مدفوعة ولا حد أقصى. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "بياناتي بتروح فين؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "بتفضل على جهازك. نسخة ويندوز مش بترفع الملف لأي سيرفر، وبيبعت عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) من غير أي تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "الملف مش موقّع رقميًا — يعني إيه؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "ويندوز هيطلع تحذير SmartScreen أول مرة (Windows protected your PC). اضغط More info ثم Run anyway. الكود مش منشور، فمش هتقدر تقرا البرنامج قبل ما تشغله. اللي تقدر تتأكد منه هو الحساب: كيت التحقق فيه ملفات صغيرة كل رقم متوقع فيها محسوب بالإيد، وكل إصدار فيه حجم وبصمة SHA-256 للملفين."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "إزاي أحوّل ملف Excel لتقرير مبيعات؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "افتح البرنامج واختار الملف من الزرار أو اسحبه على الشاشة. البرنامج بيفحص الملف قبل ما يحلّله وبيقوك اللي فيه مشكلة: صفوف مكررة، تواريخ مش مقروءة، خلايا فاضية، وأسماء مكتوبة بأكثر من طريقة، وانت اللي بتقرر تصلّح إيه. بعد التنضيف بتشوف الإيراد والربح والهامش، وتصدّر التقرير PDF أو Excel من نفس الشاشة، والملف بيفضل على جهازك."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "إزاي أعرف الأصناف اللي بتخسر؟",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "شاشة المنتجات بترتّب كل صنف بالإيراد والربح والهامش، مش بالكمية لوحدها. الصنف اللي بيبيع كتير وهامشه ضعيف أو سالب بيبان على طول، وتقدر تنزل من الرقم لصفوف الملف اللي وراه وتصدّرها CSV. ولو التكلفة ناقصة في الملف، البرنامج بيقولك حسب الربح على أي أساس بدل ما تسيبه تخمين."
-     }
-    }
+    {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Windows build runs offline: no online account (local accounts are optional), your file never leaves your machine, one anonymous device counter (a hashed ID once every 24 hours), and no personal tracking. You need the internet only to download it."}},
+    {"@type": "Question", "name": "What file does it take?", "acceptedAnswer": {"@type": "Answer", "text": "An Excel (.xlsx) or CSV sales file, or a read-only connection to a SQL database. Expected columns: date, product, quantity, and price or revenue, plus a customer column if you have one."}},
+    {"@type": "Question", "name": "Is there a paid version?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for internal use in any company: no subscription, no paid tier, no row limit. The licence forbids resale or redistribution under another name."}},
+    {"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "It stays on your machine. The Windows build never uploads your file. It sends one anonymous device counter, a hashed ID once every 24 hours, with no personal tracking. The online demo is for trying it only, and says plainly that the file is sent to the server and kept for the session."}},
+    {"@type": "Question", "name": "The installer is not code-signed. What does that mean?", "acceptedAnswer": {"@type": "Answer", "text": "Windows shows a SmartScreen warning the first time (Windows protected your PC). Click More info, then Run anyway. The source is closed, so you cannot read it before you run it. What you can check is the arithmetic: the verification kit carries small files with every expected number worked out by hand, and each release note gives the size and the SHA-256 of both files."}},
+    {"@type": "Question", "name": "How do I turn an Excel file into a sales report?", "acceptedAnswer": {"@type": "Answer", "text": "Open the app and pick the file, or drop it on the window. Waznoun checks the file before it analyses it and lists what is wrong: duplicate rows, dates it cannot read, empty cells, one product written several ways. You decide what to fix. Then you see revenue, profit and margin, and export the report as PDF or Excel from the same screen. The file stays on your machine."}},
+    {"@type": "Question", "name": "How do I find out which products lose money?", "acceptedAnswer": {"@type": "Answer", "text": "The products view ranks every product by revenue, profit and margin, not by units alone. A product that sells a lot on a thin or negative margin stands out straight away, and you can drill from a number down to the rows of your file behind it and export those rows as CSV. If cost is missing from the file, the app says what it based the profit on instead of leaving you to guess."}}
    ]
   }
  ]
 }
 </script>
 <link rel="canonical" href="https://ashrafsharif953.github.io/Waznoun/">
-<link rel="alternate" hreflang="en" href="https://ashrafsharif953.github.io/Waznoun/en/">
+<link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+<link rel="icon" type="image/png" href="brand/logos/waznoun-icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 </head>
 <body>
-
 <nav><div class="inner">
-  <a href="#top"><img src="brand/logos/waznoun-horizontal-ar.svg" alt="وَزْنون"></a>
+  <a href="#top"><img src="brand/logos/waznoun-horizontal-en.svg" alt="Waznoun"></a>
   <div class="links">
-    <a href="#how">إزاي بيشتغل</a>
-    <a href="#what">اللي بيطلعه</a>
-    <a href="#who">لمين</a>
-    <a href="#privacy">الخصوصية</a>
-    <a href="#faq">أسئلة</a>
-    <a href="en/" hreflang="en" lang="en">English</a>
+    <a href="#how">How it works</a>
+    <a href="#what">What you get</a>
+    <a href="#who">Who it's for</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
   </div>
-  <!-- روابط الريبو: الاسم اتغيّر لـ Waznoun (اتأكد من GitHub API في ٦ ديسمبر). -->
-  <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">نزّل نسخة ويندوز</a>
+  <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Download for Windows</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap"><div class="inner">
   <div>
-    <div class="eyebrow">Sales analytics for companies · أوفلاين على ويندوز</div>
-    <h1>تقرير مبيعات جاهز من ملف <em>Excel</em>.</h1>
-    <p class="nameline" style="font-size:16px;color:#D8B863;margin-top:12px;font-weight:600">أرقامك ليها وزن — وَزْنون من الوزن: مفيش رقم بيدخل التقرير قبل ما يتوزّن ويتطابق.</p>
-    <p class="sub">ملف مبيعات فوضوي بيدخل، وتقرير جاهز للإدارة بيطلع: إيراد وهامش، الأصناف اللي بتخسر، العملاء اللي بطّلوا يشتروا، والفرق بين الشهرين — كله على جهاز الشركة.</p>
+    <div class="eyebrow">Sales analytics for companies &middot; Offline on Windows</div>
+    <h1>A sales report ready for management, from one <em>Excel</em> file.</h1>
+    <p class="nameline" style="font-size:16px;color:#D8B863;margin-top:12px;font-weight:600">Your numbers, with weight behind them. Waznoun comes from <i>wazn</i>, the Arabic word for weight: no number reaches the report before it is weighed and reconciled.</p>
+    <p class="sub">A messy sales export goes in. A report you can hand to management comes out: revenue and margin, the products that lose money, the customers who stopped buying, and the gap between the two periods. All on the company's own machine.</p>
     <div class="cta">
-      <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">نزّل نسخة ويندوز</a>
-      <a class="btn" style="color:#F2EEE2;border-color:rgba(242,238,226,.35)" href="demo/" title="نسخة تجربة على سيرفر: الملف بيروح للسيرفر وبيتحفظ للجلسة بس">جرّبه أونلاين</a>
+      <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Download for Windows</a>
+      <a class="btn" style="color:#F2EEE2;border-color:rgba(242,238,226,.35)" href="demo/" title="Trial build on a server: the file is uploaded and kept for the session only">Try it online</a>
     </div>
-    <div style="margin-top:16px;font-size:14.5px;color:#E9E4D8;display:flex;align-items:center;gap:8px"><span style="color:#C9A24B">✓</span>نسخة ويندوز: مجاني بالكامل، بدون حساب أونلاين (وفيه حسابات محلية اختيارية)، والملف مش بيطلع من جهازك. النسخة الأونلاين للتجربة بس، والملف فيها بيروح للسيرفر وبيتحفظ للجلسة.</div>
+    <div style="margin-top:16px;font-size:14.5px;color:#E9E4D8"><span style="color:#C9A24B">&#10003;</span> Windows build: free, no online account (local accounts are optional), and the file never leaves your machine. The online build is a trial: it uploads the file and keeps it for the session only.</div>
     <div class="meta">
-      <span><i class="dot"></i>عربي أولًا + ٤ لغات</span>
-      <span><i class="dot"></i>PDF و Excel</span>
-      <span><i class="dot"></i>ويندوز ١٠ و ١١</span>
+      <span><i class="dot"></i>Arabic-first + 4 languages</span>
+      <span><i class="dot"></i>PDF and Excel</span>
+      <span><i class="dot"></i>Windows 10 and 11</span>
     </div>
   </div>
   <div style="position:relative">
-    <div class="mock">
-      <div class="head"><div style="display:flex;align-items:center;gap:9px"><img src="brand/logos/waznoun-icon.svg" style="height:20px" alt=""><span class="t">تقرير المبيعات · الربع الرابع</span></div><span class="q" dir="ltr">Q4 2026</span></div>
+    <div class="mock" dir="ltr">
+      <div class="head"><div style="display:flex;align-items:center;gap:9px"><img src="brand/logos/waznoun-icon.svg" style="height:20px" alt=""><span class="t">Sales report &middot; Q4</span></div><span class="q" dir="ltr">Q4 2026</span></div>
       <div class="body">
         <div class="kpis">
           <div class="kpi"><small>Revenue</small><b dir="ltr">1.28M</b></div>
@@ -255,145 +207,135 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
           <g fill="#0E3B2E"><rect x="14" y="52" width="18" height="36" rx="2"/><rect x="58" y="40" width="18" height="48" rx="2"/><rect x="102" y="46" width="18" height="42" rx="2"/><rect x="146" y="28" width="18" height="60" rx="2"/></g>
           <rect x="190" y="20" width="18" height="68" rx="2" fill="#C9A24B"/>
           <g fill="#0E3B2E"><rect x="234" y="36" width="18" height="52" rx="2"/></g>
-          <g fill="#5C6B62" font-family="IBM Plex Sans" font-size="8" text-anchor="middle"><text x="23" y="95">Q1</text><text x="67" y="95">Q2</text><text x="111" y="95">Q3</text><text x="155" y="95">Q4</text><text x="199" y="95">هدف</text><text x="243" y="95">توقّع</text></g>
+          <g fill="#5C6B62" font-family="IBM Plex Sans" font-size="8" text-anchor="middle"><text x="23" y="95">Q1</text><text x="67" y="95">Q2</text><text x="111" y="95">Q3</text><text x="155" y="95">Q4</text><text x="199" y="95">Target</text><text x="243" y="95">Fcst</text></g>
         </svg>
-        <div style="margin-top:10px;border-top:1px solid #E2D9C6;padding-top:8px;font-size:10.5px;color:#5C6B62;line-height:1.7">ملخص تنفيذي: الإيراد زاد ١٢٪ عن الربع اللي فات، والهامش اتحسّن نقطتين، و٣ أصناف بتخسر.</div>
+        <div style="margin-top:10px;border-top:1px solid #E2D9C6;padding-top:8px;font-size:10.5px;color:#5C6B62;line-height:1.7">Executive summary: revenue is up 12% on last quarter, margin improved two points, and 3 SKUs are losing money.</div>
       </div>
-      <div class="foot"><span>Waznoun · تقرير داخلي</span><span>صفحة ٣ من ١٢</span></div>
+      <div class="foot"><span>Waznoun &middot; internal report</span><span>Page 3 of 12</span></div>
     </div>
-    <div style="text-align:center;font-size:11px;color:#9FB0A6;margin-top:14px">عيّنة ببيانات تجريبية — مش بيانات شركة حقيقية</div>
+    <div style="text-align:center;font-size:11px;color:#9FB0A6;margin-top:14px">Sample with demo data &mdash; not a real company's numbers</div>
   </div>
 </div></div></header>
 
 <section id="problem"><div class="wrap">
-  <div class="sec-lbl">01 — المشكلة</div>
-  <h2>الملف موجود، لكن الرقم مش جاهز</h2>
-  <p class="lead">كل شركة عندها آلاف الصفوف من المبيعات في إكسل أو من نظامها. المشكلة مش في البيانات، المشكلة إن حد لازم يقعد يظبطها قبل أي قرار.</p>
+  <div class="sec-lbl">01 &mdash; The problem</div>
+  <h2>The file is there. The number isn't.</h2>
+  <p class="lead">Every company has thousands of sales rows sitting in Excel or in its own system. The data was never the problem. Someone still has to fix it before anyone can decide.</p>
   <div class="grid3">
-    <div class="card"><div class="n">01</div><h3>نفس الحاجة بألف اسم</h3><p>منتج واحد مكتوب بثلاث طرق، عميل بنسختين، عمود اسمه مرة "المنتج" ومرة "الصنف". أي حساب قبل التنظيف بيطلع غلط.</p></div>
-    <div class="card"><div class="n">02</div><h3>تواريخ وعملات ملخبطة</h3><p>تواريخ مكتوبة بصيغ مختلفة، أرقام عربية وأرقام لاتينية، وعملات متعددة في نفس الملف. المجموع بيبان صح وهو مش صح.</p></div>
-    <div class="card"><div class="n">03</div><h3>الرقم مش مضمون</h3><p>وبعد أيام شغل، أول سؤال في الاجتماع بيكون: الرقم ده جاي منين؟ ومحدش يقدر يجاوب بسرعة.</p></div>
+    <div class="card"><div class="n">01</div><h3>One product, a thousand names</h3><p>The same item written three ways, one customer saved twice, a column called Product in one file and Item in the next. Any total you run before cleaning is wrong.</p></div>
+    <div class="card"><div class="n">02</div><h3>Dates and currencies in a knot</h3><p>Dates in three formats, Arabic-Indic and Latin digits, several currencies in the same file. The total looks right and isn't.</p></div>
+    <div class="card"><div class="n">03</div><h3>The number won't hold up</h3><p>Days of work later, the first question in the meeting is still: where does this number come from? And nobody can answer it quickly.</p></div>
   </div>
 </div></section>
 
 <section id="how" style="padding-top:0"><div class="wrap">
-  <div class="sec-lbl">02 — إزاي بيشتغل</div>
-  <h2>ثلاث خطوات، والملف مايطلعش من الشركة</h2>
+  <div class="sec-lbl">02 &mdash; How it works</div>
+  <h2>Three steps, and the file never leaves the company</h2>
   <div class="steps">
-    <div class="step"><div class="k">STEP 01</div><h3>ارفع الملف</h3><p>Excel أو CSV زي ما هو، أو وصّل قاعدة بيانات SQL للقراءة بس. مفيش قالب إجباري.</p></div>
-    <div class="step"><div class="k">STEP 02</div><h3>شوف اللي اتغيّر</h3><p>سجل تنظيف بيقول بالظبط: غيّر إيه، في أي عمود، وكام صف — مع لوحة تسوية للأرقام قبل وبعد.</p></div>
-    <div class="step"><div class="k">STEP 03</div><h3>صدّر التقرير</h3><p>PDF عربي أو إنجليزي، وExcel فيه صفحة التغييرات. جاهز للاجتماع، وممكن تخفي أسماء العملاء.</p></div>
+    <div class="step"><div class="k">STEP 01</div><h3>Drop the file</h3><p>Excel or CSV exactly as it is, or a read-only SQL connection. No template to fill in first.</p></div>
+    <div class="step"><div class="k">STEP 02</div><h3>See what changed</h3><p>A cleaning log that says what changed, in which column, and in how many rows, with a reconciliation panel for the numbers before and after.</p></div>
+    <div class="step"><div class="k">STEP 03</div><h3>Export the report</h3><p>PDF in Arabic or English, and an Excel workbook with a changes sheet. Ready for the meeting, with customer names hideable.</p></div>
   </div>
 </div></section>
 
 <section id="what" class="dark-sec"><div class="wrap">
-  <div class="sec-lbl" style="color:#7FA08F">03 — اللي بيطلعه</div>
-  <h2>التقرير اللي بيتفتح في الاجتماع</h2>
-  <p class="lead">مش داشبورد محتاج إعداد. ورقة واحدة بتجاوب على الأسئلة اللي بتتسأل فعلًا.</p>
+  <div class="sec-lbl" style="color:#7FA08F">03 &mdash; What you get</div>
+  <h2>The report that opens the meeting</h2>
+  <p class="lead">Not a dashboard to set up. One document that answers the questions people actually ask.</p>
   <div class="grid4">
-    <div class="card"><h3>نظرة عامة</h3><p>إيراد وربح وهامش، ومقارنة بالفترة اللي فاتت، ومؤشر صحة الأعمال مع تفسير جانبه.</p></div>
-    <div class="card"><h3>منتجات</h3><p>الأصناف اللي بتكسب، اللي بتخسر، واللي بيقلّ — مرتبة بالفلوس مش بالكمية.</p></div>
-    <div class="card"><h3>عملاء</h3><p>اللي رجعوا، اللي سابوا، والجداد. وقيمة العميل على مدار الفترة.</p></div>
-    <div class="card"><h3>توقّع</h3><p>توقّع للفترة الجاية بمدى واضح، ومعاه خطأ الاختبار — عشان تعرف تثق فيه قد إيه.</p></div>
+    <div class="card"><h3>Overview</h3><p>Revenue, profit and margin against the previous period, plus a business-health indicator with a plain explanation next to it.</p></div>
+    <div class="card"><h3>Products</h3><p>The items that make money, the ones that lose it, and the ones falling away, ranked by money rather than by units.</p></div>
+    <div class="card"><h3>Customers</h3><p>Who came back, who left, who is new, and what a customer is worth over the period.</p></div>
+    <div class="card"><h3>Forecast</h3><p>A forecast for the next period with a clear range, and its own test error beside it, so you know how far to trust it.</p></div>
   </div>
   <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
-    <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/issues/new">أي مشكلة أو اقتراح</a>
-    <a class="btn" style="color:#E9E4D8;border-color:#223A32" href="#faq">أسئلة قبل ما تجرّب</a>
+    <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/issues/new">Report a problem or idea</a>
+    <a class="btn" style="color:#E9E4D8;border-color:#223A32" href="#faq">Questions before you try it</a>
   </div>
 </div></section>
 
 <section id="who"><div class="wrap"><div class="split">
   <div>
-    <div class="sec-lbl">04 — لمين</div>
-    <h2>شركات صغيرة، متوسطة، وكبيرة</h2>
-    <p class="lead">اللي عندهم بيانات مبيعات، ومش عايزين يبنوا مشروع BI كامل ويستنوا شهور عشان يشوفوا أرقامهم.</p>
+    <div class="sec-lbl">04 &mdash; Who it's for</div>
+    <h2>Small, mid-size and large companies</h2>
+    <p class="lead">Teams that already have sales data and don't want to spend months on a BI project to see their own numbers.</p>
     <ul class="list">
-      <li><span class="tick">✓</span><span>مدير مبيعات عايز يعرف مين بيكسب ومين بيخسر قبل الاجتماع.</span></li>
-      <li><span class="tick">✓</span><span>فريق مالية عايز رقم واحد متسق مع تسوية واضحة.</span></li>
-      <li><span class="tick">✓</span><span>عمليات وإدارة عايزين مقارنة فروع وشهور من غير طلبات جديدة للـIT.</span></li>
-      <li><span class="tick">✓</span><span>محلل أعمال عايز يبدأ من ملف جاهز بدل ما يكتب سكربتات تنظيف كل شهر.</span></li>
+      <li><span class="tick">&#10003;</span><span>A sales manager who needs to know who is winning and who is losing before the meeting.</span></li>
+      <li><span class="tick">&#10003;</span><span>A finance team that wants one consistent number, with the reconciliation to back it.</span></li>
+      <li><span class="tick">&#10003;</span><span>Operations and management comparing branches and months without a new request to IT.</span></li>
+      <li><span class="tick">&#10003;</span><span>A business analyst who would rather start from a finished file than write cleaning scripts every month.</span></li>
     </ul>
   </div>
   <div class="card" style="padding:28px">
-    <div class="sec-lbl">بيشتغل مع</div>
+    <div class="sec-lbl">Works with</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;font-size:14px">
-      <div>Excel · CSV</div><div>SQL Server · MySQL</div><div>PostgreSQL · SQLite</div><div>Google Sheets</div>
+      <div>Excel &middot; CSV</div><div>SQL Server &middot; MySQL</div><div>PostgreSQL &middot; SQLite</div><div>Google Sheets</div>
     </div>
-    <div style="border-top:1px solid var(--wz-line);margin:20px 0 0;padding-top:16px;font-size:13.5px;color:var(--wz-muted)">ملفات عربية بترميز قديم، أرقام هندية، وتواريخ بصيغ مختلفة — كلها متغطية، ومكتوب في التقرير إيه اللي اتغيّر.</div>
+    <div style="border-top:1px solid var(--wz-line);margin:20px 0 0;padding-top:16px;font-size:13.5px;color:var(--wz-muted)">Arabic files in legacy encodings, Arabic-Indic digits, and dates in mixed formats are all handled, and the report states what was changed.</div>
   </div>
 </div></div></section>
 
 <section id="privacy" style="padding-top:0"><div class="wrap">
   <div class="card" style="background:var(--wz-brand);border:0;color:#F2EEE2;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center">
     <div>
-      <div class="sec-lbl" style="color:#C9A24B">05 — الخصوصية</div>
-      <h2 style="color:#F2EEE2;font-size:30px">الملف بيفضل على جهازك</h2>
-      <p style="color:#D9D3C4;margin:14px 0 0;font-size:15.5px">نسخة ويندوز بتشتغل أوفلاين: مفيش حساب سحابي، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p>
+      <div class="sec-lbl" style="color:#C9A24B">05 &mdash; Privacy</div>
+      <h2 style="color:#F2EEE2;font-size:30px">The file stays on your machine</h2>
+      <p style="color:#D9D3C4;margin:14px 0 0;font-size:15.5px">The Windows build runs offline: no cloud account, your file never leaves your machine, and the only thing it sends is one anonymous device counter (a hashed ID once every 24 hours) with no personal tracking. The online version is a demo only, and it says plainly that the file goes to the server and is kept for the session.</p>
     </div>
     <ul class="list" style="margin:0">
-      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>بيشتغل من غير إنترنت</li>
-      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>الكود مش منشور، والأرقام متحقق منها بكيت تحقق</li>
-      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>مجاني للاستخدام الداخلي في الشركات</li>
+      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">&#10003;</span>Runs without an internet connection</li>
+      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">&#10003;</span>Closed source, and every number is checked by a verification kit</li>
+      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">&#10003;</span>Free for internal company use</li>
     </ul>
   </div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
-  <div class="sec-lbl">06 — أسئلة</div>
-  <h2>قبل ما تنزّل</h2>
+  <div class="sec-lbl">06 &mdash; Questions</div>
+  <h2>Before you download</h2>
   <div class="faq">
-    <details open><summary>بيشتغل من غير إنترنت؟</summary><p>أيوه. نسخة ويندوز بتشتغل أوفلاين بالكامل: مفيش حساب أونلاين (وفيه حسابات محلية اختيارية)، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النت مطلوب بس وقت التنزيل.</p></details>
-    <details><summary>بياخد ملف إيه؟</summary><p>ملف مبيعات Excel (.xlsx) أو CSV، أو اتصال قراءة فقط بقاعدة بيانات SQL. الأعمدة المتوقعة: تاريخ، صنف، كمية، وسعر أو إيراد — وعميل لو موجود.</p></details>
-    <details><summary>فيه نسخة مدفوعة؟</summary><p>لأ. مجاني بالكامل للاستخدام الداخلي في أي شركة: مفيش اشتراك ولا نسخة مدفوعة ولا حد أقصى. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني.</p></details>
-    <details><summary>بياناتي بتروح فين؟</summary><p>بتفضل على جهازك. نسخة ويندوز مش بترفع الملف لأي سيرفر، وبيبعت عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) من غير أي تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p></details>
-    <details><summary>الملف مش موقّع رقميًا — يعني إيه؟</summary><p>ويندوز هيطلع تحذير SmartScreen أول مرة ("Windows protected your PC"). اضغط <b>More info</b> ثم <b>Run anyway</b>. الكود مش منشور، فمش هتقدر تقرا البرنامج قبل ما تشغله. اللي تقدر تتأكد منه هو الحساب: كيت التحقق فيه ملفات صغيرة كل رقم متوقع فيها محسوب بالإيد، وكل إصدار فيه حجم وبصمة SHA-256 للملفين.</p></details>
-    <details><summary>إزاي أحوّل ملف Excel لتقرير مبيعات؟</summary><p>افتح البرنامج واختار الملف من الزرار أو اسحبه على الشاشة. البرنامج بيفحص الملف قبل ما يحلّله وبيقوك اللي فيه مشكلة: صفوف مكررة، تواريخ مش مقروءة، خلايا فاضية، وأسماء مكتوبة بأكثر من طريقة — وانت اللي بتقرر تصلّح إيه. بعد التنضيف بتشوف الإيراد والربح والهامش، وتصدّر التقرير PDF أو Excel من نفس الشاشة، والملف بيفضل على جهازك.</p></details>
-    <details><summary>إزاي أعرف الأصناف اللي بتخسر؟</summary><p>شاشة المنتجات بترتّب كل صنف بالإيراد والربح والهامش، مش بالكمية لوحدها. الصنف اللي بيبيع كتير وهامشه ضعيف أو سالب بيبان على طول، وتقدر تنزل من الرقم لصفوف الملف اللي وراه وتصدّرها CSV. ولو التكلفة ناقصة في الملف، البرنامج بيقولك حسب الربح على أي أساس بدل ما تسيبه تخمين.</p></details></div>
+    <details open><summary>Does it work without internet?</summary><p>Yes. The Windows build runs offline: no online account (local accounts are optional), your file never leaves your machine, one anonymous device counter (a hashed ID once every 24 hours), and no personal tracking. You need the internet only to download it.</p></details>
+    <details><summary>What file does it take?</summary><p>An Excel (.xlsx) or CSV sales file, or a read-only connection to a SQL database. Expected columns: date, product, quantity, and price or revenue, plus a customer column if you have one.</p></details>
+    <details><summary>Is there a paid version?</summary><p>No. It is free for internal use in any company: no subscription, no paid tier, no row limit. The licence forbids resale or redistribution under another name.</p></details>
+    <details><summary>Where does my data go?</summary><p>It stays on your machine. The Windows build never uploads your file. It sends one anonymous device counter, a hashed ID once every 24 hours, with no personal tracking. The online demo is for trying it only, and says plainly that the file goes to the server and is kept for the session.</p></details>
+    <details><summary>The installer is not code-signed. What does that mean?</summary><p>Windows shows a SmartScreen warning the first time ("Windows protected your PC"). Click <b>More info</b>, then <b>Run anyway</b>. The source is closed, so you cannot read it before you run it. What you can check is the arithmetic: the verification kit carries small files with every expected number worked out by hand, and each release note gives the size and the SHA-256 of both files.</p></details>
+    <details><summary>How do I turn an Excel file into a sales report?</summary><p>Open the app and pick the file, or drop it on the window. Waznoun checks the file before it analyses it and lists what is wrong: duplicate rows, dates it cannot read, empty cells, one product written several ways. You decide what to fix. Then you see revenue, profit and margin, and export the report as PDF or Excel from the same screen. The file stays on your machine.</p></details>
+    <details><summary>How do I find out which products lose money?</summary><p>The products view ranks every product by revenue, profit and margin, not by units alone. A product that sells a lot on a thin or negative margin stands out straight away, and you can drill from a number down to the rows of your file behind it and export those rows as CSV. If cost is missing from the file, the app says what it based the profit on instead of leaving you to guess.</p></details></div>
   <div class="card" style="margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <div>
-      <div style="font-weight:700;font-size:19px">جرّبه على جهازك</div>
-      <div style="font-size:14px;color:var(--wz-muted);margin-top:4px">نسخة ويندوز، أوفلاين، مجانية بالكامل.</div>
+      <div style="font-weight:700;font-size:19px">Try it on your own machine</div>
+      <div style="font-size:14px;color:var(--wz-muted);margin-top:4px">Windows build, offline, free.</div>
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">حمّل نسخة ويندوز</a>
-      <a class="btn btn-ghost" href="demo/">جرّبه أونلاين</a>
-      <a class="btn btn-ghost" href="https://github.com/AshrafSharif953/Waznoun/issues/new">ابعت رأيك</a>
+      <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Download for Windows</a>
+      <a class="btn btn-ghost" href="demo/">Try it online</a>
+      <a class="btn btn-ghost" href="https://github.com/AshrafSharif953/Waznoun/issues/new">Send feedback</a>
     </div>
-  </div>
-</div></section>
-
-<section class="en"><div class="wrap" style="padding:64px 24px">
-  <div class="sec-lbl">Waznoun in English</div>
-  <h2 style="margin-top:10px">Your numbers, with weight behind them</h2>
-  <p style="max-width:70ch;margin-top:14px">Waznoun reads a company's messy sales export (Excel, CSV, or a read-only SQL connection), cleans it, shows exactly what changed, and produces a report you can hand to management: revenue, profit and margin, the products that make money and the ones that lose it, customers who returned and customers who left, and a forecast with its own error estimate. Arabic-first (RTL), with English, French, Spanish and Turkish; PDF and Excel exports; free for internal company use; runs offline on Windows, so the file never leaves the machine.</p>
-  <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
-    <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Download for Windows</a>
-    <a class="btn btn-ghost" href="https://github.com/AshrafSharif953/Waznoun">Docs on GitHub</a>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="cols">
     <div>
-      <img src="brand/logos/waznoun-horizontal-ar.svg" alt="وَزْنون" loading="lazy" decoding="async" style="height:40px;filter:brightness(0) invert(1);opacity:.9">
-      <p style="margin:16px 0 0;max-width:34ch;font-size:13.5px">تحليل مبيعات للشركات، أوفلاين، عربي أولًا. الأرقام اللي بتتسلّم للإدارة لازم يكون ليها وزن.</p>
+      <img src="brand/logos/waznoun-horizontal-en.svg" alt="Waznoun" loading="lazy" decoding="async" style="height:40px;filter:brightness(0) invert(1);opacity:.9">
+      <p style="margin:16px 0 0;max-width:34ch;font-size:13.5px">Sales analytics for companies, offline, Arabic-first. A number handed to management should carry weight.</p>
     </div>
     <div>
-      <h4>المنتج</h4>
-      <a href="https://github.com/AshrafSharif953/Waznoun/releases/latest">تنزيل ويندوز</a>
-      <a href="https://github.com/AshrafSharif953/Waznoun/releases/latest">نزّل نسخة ويندوز</a>
-      <a href="demo/">جرّبه أونلاين</a>
-      <a href="https://github.com/AshrafSharif953/Waznoun">الوثائق على GitHub</a>
-      <a href="https://github.com/AshrafSharif953/Waznoun/issues/new">مشكلة أو اقتراح</a>
+      <h4>Product</h4>
+      <a href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Download for Windows</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Windows download</a>
+      <a href="demo/">Try it online</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun">Docs on GitHub</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun/issues/new">Report a problem</a>
     </div>
     <div>
-      <h4>قانوني</h4>
-      <a href="legal/terms.ar.html">شروط الاستخدام</a>
-      <a href="legal/privacy.ar.html">سياسة الخصوصية</a>
-      <a href="https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE">الترخيص</a>
+      <h4>Legal</h4>
+      <a href="legal/terms.en.html">Terms of use</a>
+      <a href="legal/privacy.en.html">Privacy policy</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE">Licence</a>
     </div>
   </div>
-  <div class="fine">وَزْنون · Waznoun — ترخيص Waznoun Free Edition (كود مغلق). مجاني للاستخدام جوه الشركة اللي بتنزّله، وممنوع إعادة البيع أو إعادة التوزيع.</div>
+  <div class="fine">Waznoun &middot; &#1608;&#1614;&#1586;&#1618;&#1606;&#1608;&#1606; &mdash; Waznoun Free Edition licence (proprietary, closed source). Free to use inside the company that installs it; resale and redistribution are not permitted.</div>
 </div></footer>
 </body>
 </html>
