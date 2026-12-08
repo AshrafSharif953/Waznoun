@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>نسخة التجربة — وَزْنون</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+  :root{--green:#0E3B2E;--copper:#C9A24B;--cream:#FFFDF7;--muted:#5C6B62}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--green);color:#F2EEE2;
+       font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:28px}
+  .card{max-width:520px;text-align:center}
+  img.logo{height:64px;margin-bottom:22px}
+  h1{font-size:26px;margin:0 0 10px;font-weight:700}
+  p{margin:0;color:#CBD8CF;font-size:15.5px;line-height:1.9}
+  .bar{margin:26px auto 0;height:6px;width:100%;max-width:340px;background:rgba(242,238,226,.14);
+       border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:30%;background:var(--copper);border-radius:99px;
+         animation:slide 1.4s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+  .secs{margin-top:14px;font-size:13px;color:#9FB0A6;font-variant-numeric:tabular-nums}
+  .note{margin-top:26px;font-size:13px;color:#9FB0A6;line-height:1.8}
+  a{color:var(--copper)}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="../brand/logos/waznoun-icon.svg" alt="وَزْنون">
+  <h1>بنجهّز نسخة التجربة</h1>
+  <p>ثانية واحدة وتفتح. نسخة التجربة بتشتغل على سيرفر مجاني، وأول زيارة بعد فترة سكون ممكن تاخد لحد دقيقة — الصفحة دي بتفضل معاك لحد ما تفتح.</p>
+  <div class="bar"><i></i></div>
+  <div class="secs" id="secs">٠ ثانية</div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+(function(){
+  var APP = "https://waznoun-app.onrender.com/";
+  var started = Date.now();
+  var secs = document.getElementById("secs");
+  var note = document.getElementById("note");
+  var ar = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function arabic(n){ return String(n).split("").map(function(d){ return ar[+d]; }).join(""); }
+
+  setInterval(function(){
+    var s = Math.floor((Date.now()-started)/1000);
+    secs.textContent = arabic(s) + " ثانية";
+    if (s === 20) { note.textContent = "لسه بتصحى — أول زيارة بعد سكون بتاخد حوالي دقيقة، وبعدها بتفتح على طول."; }
+  }, 1000);
+
+  // The app answers /favicon.png with a real PNG only once Streamlit is up.
+  // While the free instance spins up, Render serves an HTML page instead, so the image fails.
+  var tries = 0;
+  function probe(){
+    tries++;
+    var img = new Image();
+    var done = false;
+    img.onload = function(){ if(!done){ done = true; location.replace(APP); } };
+    img.onerror = function(){
+      if (done) return;
+      done = true;
+      if (tries > 60) { location.replace(APP); return; }   // give up waiting after ~90s and show the app anyway
+      setTimeout(probe, 1500);
+    };
+    img.src = APP + "favicon.png?t=" + Date.now();
+  }
+  probe();
+})();
+</script>
+</body>
+</html>
