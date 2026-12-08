@@ -114,9 +114,10 @@ gives you the app and no `streamlit run` to start it. The build runs on CircleCI
 a private repository, and each release note says what that build did and did not run.
 
 ### Online
-There is no online trial linked from here at the moment. The old one ran at a hosting address that carries
-the product's former name, and it is being moved to a Waznoun address; until that is done, the Windows
-build is the way to run it. See [docs/DEPLOY.md](docs/DEPLOY.md).
+The live trial is <https://waznoun.streamlit.app/>: it opens straight into the app, with sample data or a
+file you do not mind sending to a server, since the trial reads it there for that session only. The Windows
+build is still the product: it keeps every file on the machine and works offline. See
+[docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## First five minutes
 

@@ -7,10 +7,12 @@ stored after it.
 
 ## Which deployment is live
 
-- **Live: <https://waznoun-app.onrender.com/>.** This is the only online trial, and it is what the README,
-  the landing page and the Store listing point at.
-- **Dead history: <https://rasdix.streamlit.app/>.** The old Streamlit Community Cloud deployment. It now
-  redirects to a Streamlit sign-in page, so it cannot serve as a public trial. Do not link it again.
+- **Live: <https://waznoun.streamlit.app/>.** This is the online trial, and it is what the README, the landing
+  page and the download page point at.
+- **Old host: <https://waznoun-app.onrender.com/>.** The previous free Render deployment. It is kept running
+  but nothing points at it any more: it breaks on large files.
+- **Dead history: <https://rasdix.streamlit.app/>.** The first Streamlit Community Cloud deployment, under the
+  product's former name. Do not link it again.
 
 The hostname carries the product's old name because it belongs to a free hosting account, not to the code.
 Renaming it would mean a new deployment; nothing inside the product uses the old name.

@@ -10,7 +10,7 @@ what is protected, what is not, and what has not been tested. Nothing here is a 
   counters (once per device, and once per report built), carrying only the app version; both can be
   switched off with `WAZNOUN_COUNTER=off`. See the privacy policy for the exact wording.
 - The online trial is a different thing: there the file goes to the server that runs the page and is
-  held for the session. Its address still carries the product's old name (`rasdix-app.onrender.com`).
+  held for the session. It runs at `waznoun.streamlit.app`.
   We state that the app does not write the file to disk; that is a claim about a server you cannot
   inspect, so use the Windows build for anything sensitive. The page says this in its top banner.
 - The program is closed source, so the design described here (encryption, keychain use, no network
