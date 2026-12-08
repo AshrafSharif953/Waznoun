@@ -41,6 +41,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller pytest pypdf
+          python -m pip install playwright
 
       - name: Run the test suite
         if: ${{ inputs.run_tests }}
@@ -61,6 +62,13 @@ jobs:
           $gz = Get-ChildItem "dist/Waznoun" -Recurse -Include *.gz -File
           $trimmed += $gz.Count
           $gz | Remove-Item -Force
+          # sources and font programs no import reaches at runtime; the packaged proof and the PDF
+          # the screenshot step builds prove the app still runs and still reports afterwards
+          foreach ($pat in @("*.pyx", "*.pxd", "*.h", "*.pfb", "pyproject.toml")) {
+            $hit = Get-ChildItem "dist/Waznoun" -Recurse -Include $pat -File -ErrorAction SilentlyContinue
+            $trimmed += @($hit).Count
+            $hit | Remove-Item -Force
+          }
           foreach ($leaf in @("tests", "test", ".agents")) {
             Get-ChildItem "dist/Waznoun" -Recurse -Directory -Filter $leaf -ErrorAction SilentlyContinue | ForEach-Object {
               $trimmed += @(Get-ChildItem $_.FullName -Recurse -File).Count
@@ -199,4 +207,5 @@ jobs:
             src/msix-proof.json
             src/msix-screenshot.png
             src/msix-shot-*.png
+            src/msix-report-check.pdf
             src/wack-report.xml
