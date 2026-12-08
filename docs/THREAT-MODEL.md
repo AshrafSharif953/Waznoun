@@ -10,7 +10,7 @@ stronger than it is becomes a liability.
 | --- | --- |
 | Someone copies `%LOCALAPPDATA%\Waznoun\projects` to another machine | Yes: the copy cannot be opened there |
 | Another Windows user on the same machine opens the file | Yes: the key is bound to the user profile |
-| A backup of the folder lands on a shared drive or a USB stick | Yes, the files inside are sealed |
+| A backup of the folder lands on a shared drive or a USB stick | Only if it was exported with a passphrase: the files inside are sealed with that passphrase and the machine key is left out of the archive |
 | The file is opened in a text editor | Yes: names, prices and customers are not readable |
 | A stolen laptop, powered off | Yes, if a passphrase is set; otherwise only as strong as the Windows login |
 
@@ -19,6 +19,10 @@ stronger than it is becomes a liability.
 - **An unlocked, logged-in session.** Anything running as that user can read the saved work while it is
   open, because the app itself can. Encryption at rest is not protection from malware in the same session.
 - **A passphrase the user writes on a sticky note.** Nothing in the app can fix that.
+- **A backup exported without a passphrase.** That archive carries the machine key, which is what makes a
+  restore on a new laptop work, so anyone who gets the file can open everything in it. The app asks for a
+  passphrase first and protects the file by default; when the user declines it says so in the file name
+  (`-UNPROTECTED`) and in a line inside the archive's manifest, and it shows the warning on the page.
 - **The exported PDF, Excel and the source file.** Exports are plain on purpose: they are meant to be
   sent to an accountant. Nothing here encrypts them.
 - **The database password store.** It uses the operating system keychain; if the keychain is unlocked,
