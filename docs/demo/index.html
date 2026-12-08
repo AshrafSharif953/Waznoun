@@ -2,80 +2,15 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Starting the demo — Waznoun</title>
-<link rel="icon" href="../favicon.ico">
-<style>
-  :root{--green:#0E3B2E;--copper:#C9A24B;--cream:#FFFDF7;--muted:#5C6B62}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:var(--green);color:#F2EEE2;
-       font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
-       display:flex;align-items:center;justify-content:center;padding:28px}
-  .card{max-width:520px;text-align:center}
-  .wordmark{font-size:42px;font-weight:700;color:#F2EEE2;line-height:1.2;margin-bottom:22px}
-  .wordmark span{display:block;font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--copper);margin-top:10px;text-transform:uppercase}
-  h1{font-size:26px;margin:0 0 10px;font-weight:700}
-  p{margin:0;color:#CBD8CF;font-size:15.5px;line-height:1.9}
-  .bar{margin:26px auto 0;height:6px;width:100%;max-width:340px;background:rgba(242,238,226,.14);
-       border-radius:99px;overflow:hidden}
-  .bar i{display:block;height:100%;width:30%;background:var(--copper);border-radius:99px;
-         animation:slide 1.4s ease-in-out infinite}
-  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
-  .secs{margin-top:14px;font-size:13px;color:#9FB0A6;font-variant-numeric:tabular-nums}
-  .note{margin-top:26px;font-size:13px;color:#9FB0A6;line-height:1.8}
-  a{color:var(--copper)}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waznoun online demo</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://waznoun.streamlit.app/">
+<meta http-equiv="refresh" content="0; url=https://waznoun.streamlit.app/">
+<script>location.replace("https://waznoun.streamlit.app/");</script>
+<style>body{margin:0;min-height:100vh;background:#0E3B2E;color:#F2EEE2;font-family:'Segoe UI',system-ui,sans-serif;
+display:flex;align-items:center;justify-content:center;text-align:center;padding:28px}
+a{color:#C9A24B}</style>
 </head>
-<body>
-<div class="card">
-  <div class="wordmark">Waznoun<span>Try it online</span></div>
-  <h1>Starting the demo</h1>
-  <p>One second and it opens. The demo runs on a free server, so the first visit after a quiet spell can take up to a minute. This page stays with you until it loads.</p>
-  <div class="bar"><i></i></div>
-  <div class="secs" id="secs">0 s</div>
-  <div class="note" id="note"></div>
-</div>
-<script>
-(function(){
-  var APP = "https://waznoun-app.onrender.com/";
-  var started = Date.now();
-  var secs = document.getElementById("secs");
-  var note = document.getElementById("note");
-  setInterval(function(){
-    var s = Math.floor((Date.now()-started)/1000);
-    secs.textContent = s + " s";
-    if (s === 20) { note.textContent = "Still waking up. The first visit after a quiet spell takes about a minute, then it opens right away."; }
-  }, 1000);
-
-  // The app answers /favicon.png with a real PNG only once Streamlit is up.
-  // While the free instance spins up, Render serves an HTML page instead, so the image fails.
-  var tries = 0;
-  var coldHoldMs = 42000;   // measured: the server answers at ~25s but Streamlit paints at ~64s
-  function probe(){
-    tries++;
-    var img = new Image();
-    var done = false;
-    img.onload = function(){
-      if (done) return;
-      done = true;
-      var sinceOpen = Date.now() - started;
-      if (sinceOpen < 4000) { location.replace(APP); return; }   // already warm: go straight in
-      // Cold: the server answers long before Streamlit paints its first screen, and that gap is a blank
-      // page. Keep our own screen up through it instead of handing the visitor an empty window.
-      note.textContent = "The demo is awake, opening in a second.";
-      setTimeout(function(){ location.replace(APP); }, coldHoldMs);
-    };
-    img.onerror = function(){
-      if (done) return;
-      done = true;
-      if (tries > 60) { location.replace(APP); return; }   // give up waiting after ~90s and show the app anyway
-      setTimeout(probe, 1500);
-    };
-    img.src = APP + "favicon.png?t=" + Date.now();
-  }
-  probe();
-})();
-</script>
-</body>
+<body><p>Opening the Waznoun demo&hellip;<br><a href="https://waznoun.streamlit.app/">waznoun.streamlit.app</a></p></body>
 </html>
