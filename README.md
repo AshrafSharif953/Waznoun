@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.70.30` · `873 tests passing, 3 skipped, on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
+`Version 0.70.31` · `1,033 tests passing, 3 skipped, on the Windows build` · `Windows 10 and 11` · `Licence: Waznoun Free Edition (free to use, closed source)`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
