@@ -1,0 +1,26 @@
+name: keep-warm
+
+# The demo runs on a free instance that sleeps after 15 minutes without traffic.
+# A visitor should not meet a one-minute cold start, so ping it every five minutes.
+# Runs in this public repository, where scheduled workflows cost no Actions minutes.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Wake the demo and report how long it took
+        run: |
+          start=$(date +%s)
+          code=$(curl -sS -o /dev/null -m 180 -w '%{http_code}' https://waznoun-app.onrender.com/_stcore/health || true)
+          end=$(date +%s)
+          echo "health endpoint answered $code in $((end-start))s"
+          test "$code" = "200"
