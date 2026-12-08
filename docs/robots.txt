@@ -1,4 +1,37 @@
+# robots.txt for the Waznoun site.
+# NOTE: crawlers read robots.txt only from the host root
+# (https://ashrafsharif953.github.io/robots.txt), which is not this file.
+# Everything below is therefore a statement of intent, not an enforced rule.
+
 User-agent: *
+Allow: /
+
+# AI / answer-engine crawlers, explicitly allowed
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://ashrafsharif953.github.io/Waznoun/sitemap.xml
