@@ -1,0 +1,116 @@
+name: streamlit-keep-awake
+
+# The free Streamlit Community Cloud demo (https://waznoun.streamlit.app) goes
+# to sleep after 12 hours without a visit, and the next visitor meets a "Zzzz"
+# page. A plain HTTP request only downloads the static page shell, so it neither
+# wakes the app nor resets the sleep timer. This job opens the app in a headless
+# browser instead: that starts the Python app and counts as a real visit.
+# Every 6 hours leaves a 2x margin on the 12-hour window. Public repository, so
+# scheduled runs use no Actions minutes.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: streamlit-keep-awake
+  cancel-in-progress: false
+
+jobs:
+  keep-awake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install headless Chromium
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Open the app and wake it if it is asleep
+        env:
+          APP_URL: https://waznoun.streamlit.app/
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import time
+
+          from playwright.sync_api import sync_playwright
+
+          URL = os.environ["APP_URL"]
+          BUDGET_SECONDS = 420
+
+
+          def log(message):
+              print(message, flush=True)
+
+
+          def read_state(page):
+              try:
+                  text = page.inner_text("body")
+              except Exception:
+                  text = ""
+              low = " ".join(text.lower().split())
+              asleep = "gone to sleep" in low or "zzzz" in low
+              mounted = page.query_selector('[data-testid="stAppViewContainer"]') is not None
+              return asleep, mounted, text
+
+
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(headless=True)
+              context = browser.new_context(viewport={"width": 1280, "height": 900})
+              page = context.new_page()
+
+              log("opening " + URL)
+              for attempt in (1, 2, 3):
+                  try:
+                      page.goto(URL, wait_until="domcontentloaded", timeout=120000)
+                      break
+                  except Exception as error:
+                      log("attempt %d failed: %s" % (attempt, error))
+                      if attempt == 3:
+                          sys.exit(1)
+                      time.sleep(10)
+
+              deadline = time.time() + BUDGET_SECONDS
+              woke = False
+              result = "timeout"
+
+              while time.time() < deadline:
+                  asleep, mounted, text = read_state(page)
+                  if asleep:
+                      button = page.get_by_role("button", name="get this app back up")
+                      if button.count() > 0:
+                          log("the app was asleep: clicking the wake button")
+                          button.first.click()
+                          woke = True
+                          time.sleep(5)
+                          continue
+                  elif mounted and len(text.strip()) > 80:
+                      result = "awake"
+                      break
+                  time.sleep(3)
+
+              _, _, text = read_state(page)
+              log("result: " + result)
+              log("page text: " + " ".join(text.split())[:300])
+              page.screenshot(path="app.png")
+              browser.close()
+
+              if result != "awake":
+                  log("the app did not come up inside the time budget")
+                  sys.exit(1)
+
+              if woke:
+                  log("the app is running now; it was asleep and has been woken")
+              else:
+                  log("the app is running; it was already awake")
+          PY
